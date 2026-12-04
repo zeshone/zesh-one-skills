@@ -44,7 +44,7 @@ metadata:
 - Rubric length thresholds are advisory: ideal 80–140 lines, acceptable roughly 180–220; over 220 risks noise and over 500 is a strong smell, not automatic spec failure.
 
 ## 6. Maintain conditional routes
-- Update the applicable `AGENTS.*.md`: [backend](../AGENTS.backend.md), [.NET 10](../AGENTS.dotnet-10.md), [frontend](../AGENTS.frontend.md), [apps](../AGENTS.apps.md).
+- Update the applicable `AGENTS.*.md`: [backend](../AGENTS.backend.md), [.NET 10](../AGENTS.dotnet-10.md), [frontend](../AGENTS.frontend.md), [apps](../AGENTS.apps.md), [Cloudflare](../AGENTS.cloudflare.md).
 - Add conditional work-type routes, not blanket loading of inapplicable frameworks or tools; preserve existing route/profile/security ownership.
 - Keep references relative to their containing file and resolvable when copied or relocated; include `shared/security/` with the domain and adjust external installation paths as [ADOPTING](../ADOPTING.md) describes.
 - A link is not automatic loading, registry discovery or technical isolation; the host must actually load instructions.
@@ -81,7 +81,7 @@ metadata:
 Source of truth: [tools/lint-skills.js](../tools/lint-skills.js); this section describes existing coverage, not additional lint rules.
 
 **Discovery and blocking errors**
-- Recursively discovers `SKILL.md` under five skill roots: backend, frontend, apps, shared and dotnet-10; excludes `.github/skills/` by default. `LINT_SKILLS_ROOTS` can override discovery.
+- Recursively discovers `SKILL.md` under six skill roots: backend, frontend, apps, shared, dotnet-10 and cloudflare; excludes `.github/skills/` by default. `LINT_SKILLS_ROOTS` can override discovery.
 - Requires opening/closing `---` delimiters and parseable YAML; missing/unclosed or invalid YAML stops checks for that file.
 - Requires nonempty strings for `name`, `description`, `metadata.author`; `metadata.version` must be a present string (an empty string passes; semantic-version validity is not checked).
 - Requires When to Use and Critical Patterns headings. Section checks accept levels 1–6 and case-insensitive prefix matches, not exact full heading text.

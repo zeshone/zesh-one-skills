@@ -1,6 +1,6 @@
 # Zesh-One-Skills
 
-> Suite de skills para agentes de IA en backend (.NET 8 REST), frontend (Next.js 15 + React 19) y aplicaciones móviles (Ionic + Capacitor), hecha para flujos de trabajo con OpenCode + Engram + Agent Teams Lite.
+> Suite de skills para agentes de IA en backend (.NET 8 REST), frontend (Next.js 15 + React 19, Astro 7), Cloudflare (Workers, D1, R2) y aplicaciones móviles (Ionic + Capacitor), hecha para flujos de trabajo con OpenCode + Engram + Agent Teams Lite.
 
 ## Qué es este repositorio
 
@@ -30,6 +30,7 @@ zesh-one-skills/
 ├── AGENTS.backend.md
 ├── AGENTS.frontend.md
 ├── AGENTS.apps.md
+├── AGENTS.cloudflare.md
 ├── skills/
 │   ├── backend/
 │   │   ├── dataaccess/
@@ -43,6 +44,7 @@ zesh-one-skills/
 │   │   ├── testing-unit/
 │   │   └── validations/
 │   ├── frontend/
+│   │   ├── astro-7/
 │   │   ├── nextjs-15/
 │   │   ├── react-19/
 │   │   ├── security/
@@ -56,6 +58,11 @@ zesh-one-skills/
 │   ├── apps/
 │   │   ├── capacitor/
 │   │   └── ionic-angular/
+│   ├── cloudflare/
+│   │   ├── d1/
+│   │   ├── r2/
+│   │   ├── security/
+│   │   └── workers/
 │   └── shared/
 │       ├── accessibility/
 │       ├── cli-design/
@@ -101,6 +108,8 @@ npm run verify
 `verify` ejecuta las pruebas de fixtures, las comprobaciones semánticas, el lint de skills y las comprobaciones de preparación de release. Todo sigue siendo solo con Node y no ejecuta una aplicación consumidora.
 
 Para trabajo en la interfaz de una CLI, carga [cli-design](skills/shared/cli-design/SKILL.md) junto con el dominio que corresponda. `npm run test:cli-instructions` ejecuta sus comprobaciones de instrucciones y rutas, incluidas también en `test` y `verify`; aprobarlas no demuestra obediencia del modelo ni comportamiento ejecutable de la CLI.
+
+Para proyectos Astro 7, carga [astro-7](skills/frontend/astro-7/SKILL.md) desde la guía de frontend; para Workers, D1, R2 y seguridad de Cloudflare, usa [AGENTS.cloudflare.md](AGENTS.cloudflare.md). `npm run test:astro-instructions`, `npm run test:cloudflare-data-instructions` y `npm run test:cloudflare-platform-instructions` comprueban sus instrucciones y rutas, solo con Node; no ejecutan Astro, Wrangler ni una cuenta de Cloudflare.
 
 Con un SDK de .NET 10 y sus paquetes de referencia ya instalados, `npm run test:cli` ejecuta el [espécimen de aceptación de CLI ejecutable](skills/shared/cli-design/assets/line-tally/README.md). Usa estado desechable del proyecto y ninguna fuente de paquetes externa; no forma parte de la verificación predeterminada y no instala un SDK ni paquetes.
 

@@ -23,6 +23,8 @@ Los siguientes skills son de autoría propia del proyecto `zesh-one`:
 | Contratos de interacción CLI | `skills/shared/cli-design/` |
 | Diagnóstico de errores | `skills/shared/diagnosing-bugs/` |
 | Accesibilidad web e híbrida | `skills/shared/accessibility/` |
+| Astro 7 | `skills/frontend/astro-7/` |
+| Cloudflare (Workers, D1, R2, seguridad) | `skills/cloudflare/` |
 
 Los skills de `skills/frontend/` tienen inspiración conceptual en los originales de `gentleman-programming` pero son obras derivadas con modificaciones sustanciales — arquitectura, convenciones, ejemplos y reglas propias de Zesh-One.
 
@@ -48,6 +50,17 @@ El piloto adapta ideas puntuales a las reglas existentes; no importa colecciones
 Las revisiones consultadas, prácticas aceptadas/rechazadas y límites de evidencia están en el [registro del piloto](odd/evidence/architecture-adoption-pilot.md).
 
 El enriquecimiento de las guías de testing .NET es propio del proyecto: escenarios de límites, efectos y tiempo/cancelación sobre sus reglas existentes. No importa otra colección ni unifica las convenciones de .NET 8 y .NET 10.
+
+## Fuentes de las skills de Astro y Cloudflare
+
+Las skills de `skills/cloudflare/` y `skills/frontend/astro-7/` son adaptaciones propias: el texto se reescribió con el formato operativo del repositorio y conserva enlaces a la documentación oficial. No se copiaron scripts, plugins ni archivos de referencia completos. Los registros de la adopción están en el [documento de la tarea](odd/tasks/astro-cloudflare-skills.md) y en la [evidencia](odd/evidence/astro-cloudflare-adoption.md).
+
+| Fuente | Revisión inspeccionada | Uso | Licencia declarada |
+|--------|------------------------|-----|--------------------|
+| [cloudflare/skills](https://github.com/cloudflare/skills/tree/47dfc2ce969bf62acf8bc231198ade4bb02712e0) — Cloudflare | `47dfc2ce969bf62acf8bc231198ade4bb02712e0` | Obra derivada adaptada de `workers-best-practices`, `wrangler`, `workers-development`, `turnstile-spin`, `frameworks-on-cloudflare` y las referencias `d1`, `r2`, `secrets-store` y `waf`; cada skill registra su origen en `inspired-by` | Apache-2.0 (LICENSE inspeccionado) |
+| [incluud/astro-agent-skills](https://github.com/incluud/astro-agent-skills/tree/4b4355ecea8e) — Incluud | `4b4355ecea8e` | Conceptual: renderizado estático primero, hidratación deliberada, contenido y accesibilidad; APIs verificadas contra la documentación de Astro 7 | MIT, copyright 2026 Incluud (LICENSE inspeccionado) |
+| [astrolicious/agent-skills](https://github.com/astrolicious/agent-skills/tree/cb4839f3794189ebf35c55d3ba5d3876dff7acf0) | `cb4839f3794189ebf35c55d3ba5d3876dff7acf0` | Solo descubrimiento de temas; no se copió contenido | El repositorio no incluye archivo LICENSE; el frontmatter de su skill declara MIT, sin conclusión de licencia |
+| [midudev/autoskills](https://github.com/midudev/autoskills/blob/579bc98259b0ba5f8ce0d9702c7d761a8fbd451a/packages/autoskills/skills-map.ts) | `579bc98259b0ba5f8ce0d9702c7d761a8fbd451a` | Descubrimiento de candidatos; no se incorporó contenido | CC BY-NC 4.0 en la raíz |
 
 ## Inspiraciones de las skills de apps
 

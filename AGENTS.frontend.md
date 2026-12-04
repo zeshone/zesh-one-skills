@@ -1,4 +1,4 @@
-# Frontend Domain Agent Guide (React 19 SPA / Next.js 15)
+# Frontend Domain Agent Guide (React 19 SPA / Next.js 15 / Astro 7)
 
 ## Scope
 Inspect the installed framework, bundler, versions and existing data-access decisions first. Preserve that stack; this guide does not authorize a migration or new dependencies. If a domain skill conflicts with this file, the skill wins within its applicable runtime profile. For new structural choices, use the [shared selection procedure](skills/shared/architecture-selection.md).
@@ -18,6 +18,7 @@ Copy `skills/shared/security/` with the domain and adjust paths when installed e
 | React component behavior and modern APIs | `react-19` for the installed React 19 runtime |
 | Test selection, UI states, forms and API interactions | [testing](skills/frontend/testing/SKILL.md), currently React SPA only; preserve installed tooling and form/client flow |
 | Next.js routing, App Router, Server Actions | `nextjs-15` only for the matching Next.js profile |
+| Astro routes, content collections and islands | [astro-7](skills/frontend/astro-7/SKILL.md) for installed Astro 7 projects |
 | Styling with installed Tailwind v4 | `tailwind-4` |
 | Schema validation with Zod | `zod-4` |
 | Local client state with an applicable Zustand setup | `zustand-5`; preserve its applicability gate |
@@ -38,6 +39,11 @@ Copy `skills/shared/security/` with the domain and adjust paths when installed e
 - API boundary: Client -> Server Action -> .NET API. Do not call .NET APIs directly from client components in this profile. This is encapsulation, not an authorization control.
 - Validate user input with Zod at the Server Action/API route boundary. Keep the Next.js security skill's middleware, CSP and cookie protections.
 - Do not treat `params`/`searchParams` as synchronous in Next.js 15. Use Server Components/prefetch only where the runtime supports them.
+
+### Astro profile
+- Confirm the installed Astro major, adapter and rendering configuration before selecting APIs.
+- Prerender pages unless they need request-time data; keep personalized fragments separate from interactive browser widgets.
+- Keep the shell in `.astro`; apply the React 19 skill only inside matching React islands, not across the page.
 
 ## Shared defaults
 - Keep component APIs narrow and type-first; preserve the project's chosen local UI-state approach.

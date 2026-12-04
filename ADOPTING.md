@@ -20,6 +20,7 @@ En la raíz del repositorio encontrarás los archivos de instrucciones de agente
 | `AGENTS.dotnet-10.md` | .NET 10 / C# 14: API, CLI o worker; recetas HTTP solo para APIs |
 | `AGENTS.frontend.md` | React SPA o Next.js; conserva el runtime instalado y su flujo de datos |
 | `AGENTS.apps.md` | Angular/Ionic/Capacitor; verifica las versiones y convenciones del proyecto |
+| `AGENTS.cloudflare.md` | Cloudflare Workers con D1 y R2; verifica la versión de Wrangler, la fecha de compatibilidad y los bindings |
 
 **Acción:** copia el archivo que aplique a la raíz de tu proyecto y cámbiale el nombre a `AGENTS.md`.
 
@@ -35,11 +36,12 @@ cp AGENTS.frontend.md /ruta/a/tu-proyecto/AGENTS.md
 
 ## Paso 2: Copia los skills relevantes
 
-Los skills están organizados en cinco dominios bajo `skills/`:
+Los skills están organizados en seis dominios bajo `skills/`:
 
 - `skills/backend/` — Arquitectura, acceso a datos, logging, responses, seguridad, pruebas y más para .NET 8 REST API
 - `skills/dotnet-10/` — Minimal APIs, arquitectura, persistencia, seguridad y pruebas para .NET 10 / C# 14
-- `skills/frontend/` — Next.js 15, React 19, Tailwind 4, TypeScript, Zod 4, Zustand 5
+- `skills/frontend/` — Next.js 15, React 19, Astro 7, Tailwind 4, TypeScript, Zod 4, Zustand 5
+- `skills/cloudflare/` — Workers, D1, R2 y seguridad de Cloudflare
 - `skills/apps/` — Capa nativa móvil (Ionic Angular, Capacitor)
 - `skills/shared/` — Skills transversales (`cli-design`, `github-pr`) y referencias compartidas de arquitectura y seguridad
 
@@ -70,6 +72,12 @@ Para seleccionar o escribir pruebas de una React SPA, carga [testing de frontend
 `npm run test:frontend-instructions` comprueba instrucciones y rutas, no ejecuta React ni un navegador; forma parte de la suite habitual, solo con Node. Si faltan herramientas para una prueba ejecutable, informa la evidencia que no se puede obtener y solicita autorización antes de instalar. Los enlaces explícitos no garantizan el descubrimiento en un índice externo.
 
 La [prueba opcional de React DOM](tools/fixtures/frontend-dom/README.md) usa dependencias propias fijadas y datos sintéticos. Instala sus requisitos solo con autorización explícita, dentro de su proyecto y caché local y con los scripts de instalación desactivados; después ejecuta `npm run test:frontend-dom`. La suite habitual no necesita esas dependencias. jsdom valida un DOM simulado: no demuestra comportamiento de navegador, E2E, accesibilidad completa ni integración con una API real.
+
+### Astro y Cloudflare
+
+En proyectos Astro, [astro-7](skills/frontend/astro-7/SKILL.md) parte de las versiones instaladas de `astro` y del adapter: renderiza de forma estática por defecto, usa renderizado bajo demanda solo en las rutas que lo necesitan e hidrata componentes solo donde hay interacción real. No migra un proyecto Astro 5 o 6 sin autorización explícita.
+
+Para Workers, copia `AGENTS.cloudflare.md` y `skills/cloudflare/` junto con `skills/shared/`. Las skills se basan en la configuración instalada y consultan la documentación oficial para límites, precios y opciones, en lugar de memorizarlos. Aplicar migraciones remotas de D1, borrar objetos o buckets de R2, cambiar secrets, reglas WAF o acceso público, y desplegar requieren autorización explícita. `npm run test:astro-instructions`, `npm run test:cloudflare-data-instructions` y `npm run test:cloudflare-platform-instructions` comprueban instrucciones y rutas, no ejecutan Astro, Wrangler ni una cuenta de Cloudflare.
 
 ### Pruebas de .NET según el perfil existente
 

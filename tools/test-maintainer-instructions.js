@@ -26,7 +26,7 @@ test('first-party frontmatter and operational conventions remain explicit', () =
 });
 test('conditional routes and relocatable references preserve domain ownership', () => {
   includes(guide, ['AGENTS.*.md', '../AGENTS.backend.md', '../AGENTS.dotnet-10.md',
-    '../AGENTS.frontend.md', '../AGENTS.apps.md', 'conditional', 'relative',
+    '../AGENTS.frontend.md', '../AGENTS.apps.md', '../AGENTS.cloudflare.md', 'conditional', 'relative',
     'shared/security/', 'not automatic loading']);
 });
 test('instruction tests use RED GREEN and positive negative preservation route checks', () => {
@@ -49,7 +49,7 @@ test('documentation skill version and provenance updates are conditional and bou
 });
 test('lint coverage distinguishes blocking errors warnings and parser qualifications', () => {
   includes(guide, ['What lint checks / what it does not check', 'tools/lint-skills.js',
-    'five skill roots', '.github/skills/', 'LINT_SKILLS_ROOTS',
+    'six skill roots', 'dotnet-10 and cloudflare', '.github/skills/', 'LINT_SKILLS_ROOTS',
     'nonempty strings', 'metadata.author', 'metadata.version', 'empty string',
     'When to Use', 'Critical Patterns', 'Resources', 'exact `Trigger:`',
     'Keywords/Tags', 'Zesh-One', 'major', 'warning', 'prefix',

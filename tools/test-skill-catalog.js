@@ -14,8 +14,16 @@ assert.equal(catalog.skills.length, discovered.length);
 const translations = JSON.parse(fs.readFileSync(path.join(root, 'cli/skill_descriptions_es.json'), 'utf8'));
 assert.equal(Object.keys(translations).length, 35, 'explicit old-main fallback coverage');
 for (const skill of catalog.skills) {
-  assert.equal(translations[skill.id].source, skill.description, `stale English source: ${skill.id}`);
-  assert.equal(skill.descriptionEs, translations[skill.id].es);
+  if (Object.hasOwn(translations, skill.id)) {
+    assert.equal(translations[skill.id].source, skill.description, `stale English source: ${skill.id}`);
+    assert.equal(skill.descriptionEs, translations[skill.id].es);
+  } else {
+    // Skills added after the bundle was frozen carry metadata.catalog.descriptionEs instead.
+    assert.ok(typeof skill.descriptionEs === 'string' && skill.descriptionEs.length > 0, `missing Spanish description: ${skill.id}`);
+  }
+}
+for (const id of Object.keys(translations)) {
+  assert.ok(catalog.skills.some(skill => skill.id === id), `bundle entry without skill: ${id}`);
 }
 for (const skill of catalog.skills) {
   assert.ok(skill.description && skill.triggers.length && skill.topics.length && skill.scopes.length);
