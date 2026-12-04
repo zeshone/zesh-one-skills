@@ -149,10 +149,16 @@ func TestCatalogLegacySpanishCoverage(t *testing.T) {
 	if err := json.Unmarshal(data, &catalog); err != nil {
 		t.Fatal(err)
 	}
-	if len(catalog.Skills) != 35 {
-		t.Fatal("update explicit legacy coverage", len(catalog.Skills))
-	}
+	legacy := 0
 	for _, skill := range catalog.Skills {
+		if _, ok := spanishSkills[skill.ID]; !ok {
+			// Skills added after the bundle was frozen must ship a remote Spanish description.
+			if !plainText(skill.DescriptionES, 1024) {
+				t.Errorf("missing remote Spanish description: %s", skill.ID)
+			}
+			continue
+		}
+		legacy++
 		t.Run(skill.ID, func(t *testing.T) {
 			original := skill.Description
 			skill.DescriptionES = "" // Simulate old main with no optional field.
@@ -177,6 +183,9 @@ func TestCatalogLegacySpanishCoverage(t *testing.T) {
 			}
 		})
 	}
+	if legacy != 35 {
+		t.Fatal("update explicit legacy coverage", legacy)
+	}
 }
 
 func TestBundledSpanishStructure(t *testing.T) {
@@ -199,11 +208,19 @@ func TestBundledSpanishStructure(t *testing.T) {
 	if len(entries) != 35 {
 		t.Fatal("expected 35 bundled translations")
 	}
+	bundled := 0
 	for _, skill := range catalog.Skills {
 		entry, ok := entries[skill.ID]
-		if !ok || entry.Source != skill.Description || !plainText(entry.Source, 1024) || !plainText(entry.ES, 1024) || entry.Source == entry.ES {
+		if !ok {
+			continue // Newer skills use the catalog's descriptionEs; covered by TestCatalogLegacySpanishCoverage.
+		}
+		bundled++
+		if entry.Source != skill.Description || !plainText(entry.Source, 1024) || !plainText(entry.ES, 1024) || entry.Source == entry.ES {
 			t.Errorf("invalid or stale translation: %s", skill.ID)
 		}
+	}
+	if bundled != len(entries) {
+		t.Errorf("bundled translations without a catalog skill: %d of %d matched", bundled, len(entries))
 	}
 }
 

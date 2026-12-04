@@ -366,6 +366,162 @@
       ]
     },
     {
+      "id": "cloudflare/d1",
+      "name": "d1",
+      "description": "Choose D1 query, migration and consistency behavior for an existing Worker. Trigger: When changing D1 bindings, SQL queries, schema migrations or replicated reads.",
+      "descriptionEs": "Se aplica al modificar enlaces de D1, consultas SQL, migraciones de esquema o lecturas replicadas en un Worker existente.",
+      "path": "skills/cloudflare/d1",
+      "version": "1.0",
+      "scopes": [
+        "backend",
+        "frontend"
+      ],
+      "topics": [
+        "data-access"
+      ],
+      "technologies": [
+        "cloudflare"
+      ],
+      "triggers": [
+        "Choose D1 query, migration and consistency behavior for an existing Worker. Trigger: When changing D1 bindings, SQL queries, schema migrations or replicated reads."
+      ],
+      "files": [
+        {
+          "path": "skills/cloudflare/d1/SKILL.md",
+          "sha256": "46d9453b148a72f34d98fe8f149ae0541549c3bad257553e39b1af97562dd21b"
+        },
+        {
+          "path": "skills/shared/security/application-checks.md",
+          "sha256": "7e4f5a307899e9d1c6762b4ed7a65b67fb4541bb9c7a0c0b1cd86372d4f575ab"
+        },
+        {
+          "path": "skills/shared/security/baseline.md",
+          "sha256": "8036f1c586a4bbfc7edd0cd3fbc79b4c6bf0baca0c383fe357dec45531e65c58"
+        },
+        {
+          "path": "skills/shared/security/delivery-checks.md",
+          "sha256": "a491c23c0c07543731ac48c4ffdd863d69a251e2bb4b6a40af43dfa55a1569c7"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare/r2",
+      "name": "r2",
+      "description": "Set access, streaming and cleanup rules for Cloudflare R2 objects. Trigger: When changing bucket bindings, private delivery, direct uploads, listings or lifecycle rules.",
+      "descriptionEs": "Se aplica al modificar enlaces de buckets R2, entrega privada de objetos, cargas directas, listados o reglas de ciclo de vida.",
+      "path": "skills/cloudflare/r2",
+      "version": "1.0",
+      "scopes": [
+        "backend",
+        "frontend"
+      ],
+      "topics": [
+        "data-access"
+      ],
+      "technologies": [
+        "cloudflare"
+      ],
+      "triggers": [
+        "Set access, streaming and cleanup rules for Cloudflare R2 objects. Trigger: When changing bucket bindings, private delivery, direct uploads, listings or lifecycle rules."
+      ],
+      "files": [
+        {
+          "path": "skills/cloudflare/r2/SKILL.md",
+          "sha256": "8f1743ad3585c6badbe78fb032a0564cdf2f87fb57b4099bc944dd36c6548bce"
+        },
+        {
+          "path": "skills/shared/security/application-checks.md",
+          "sha256": "7e4f5a307899e9d1c6762b4ed7a65b67fb4541bb9c7a0c0b1cd86372d4f575ab"
+        },
+        {
+          "path": "skills/shared/security/baseline.md",
+          "sha256": "8036f1c586a4bbfc7edd0cd3fbc79b4c6bf0baca0c383fe357dec45531e65c58"
+        },
+        {
+          "path": "skills/shared/security/delivery-checks.md",
+          "sha256": "a491c23c0c07543731ac48c4ffdd863d69a251e2bb4b6a40af43dfa55a1569c7"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare/security",
+      "name": "security",
+      "description": "Cloudflare-specific security defaults for Workers: secrets and Secrets Store, token generation and comparison, Turnstile verification, Cloudflare Access, CORS and edge protection with WAF and rate limiting. Trigger: When a Worker's secrets, authentication, bot verification, exposed routes, CORS, WAF or rate limiting change.",
+      "descriptionEs": "Criterios de seguridad específicos de Cloudflare para Workers: secrets y Secrets Store, generación y comparación de tokens, verificación de Turnstile, Cloudflare Access, CORS y protección en el borde con WAF y rate limiting. Se aplica cuando cambian los secrets, la autenticación, la verificación de bots, las rutas expuestas, CORS, el WAF o el rate limiting de un Worker.",
+      "path": "skills/cloudflare/security",
+      "version": "1.0",
+      "scopes": [
+        "backend",
+        "frontend"
+      ],
+      "topics": [
+        "security"
+      ],
+      "technologies": [
+        "cloudflare"
+      ],
+      "triggers": [
+        "Cloudflare-specific security defaults for Workers: secrets and Secrets Store, token generation and comparison, Turnstile verification, Cloudflare Access, CORS and edge protection with WAF and rate limiting. Trigger: When a Worker's secrets, authentication, bot verification, exposed routes, CORS, WAF or rate limiting change."
+      ],
+      "files": [
+        {
+          "path": "skills/cloudflare/security/SKILL.md",
+          "sha256": "f9fd8ca6f83c954819e412c18975f368ea584e4b116948617738f8a164c35bdb"
+        },
+        {
+          "path": "skills/shared/security/application-checks.md",
+          "sha256": "7e4f5a307899e9d1c6762b4ed7a65b67fb4541bb9c7a0c0b1cd86372d4f575ab"
+        },
+        {
+          "path": "skills/shared/security/baseline.md",
+          "sha256": "8036f1c586a4bbfc7edd0cd3fbc79b4c6bf0baca0c383fe357dec45531e65c58"
+        },
+        {
+          "path": "skills/shared/security/delivery-checks.md",
+          "sha256": "a491c23c0c07543731ac48c4ffdd863d69a251e2bb4b6a40af43dfa55a1569c7"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare/workers",
+      "name": "workers",
+      "description": "Operational defaults for Cloudflare Workers code and configuration: handlers, bindings, Wrangler configuration, request lifetime, local development and observability. Trigger: When writing, reviewing or configuring a Cloudflare Worker, its wrangler.jsonc bindings or its local development and deployment workflow.",
+      "descriptionEs": "Criterios operativos para código y configuración de Cloudflare Workers: handlers, bindings, configuración de Wrangler, ciclo de vida de la solicitud, desarrollo local y observabilidad. Se aplica al escribir, revisar o configurar un Worker, sus bindings en wrangler.jsonc o su flujo de desarrollo local y despliegue.",
+      "path": "skills/cloudflare/workers",
+      "version": "1.0",
+      "scopes": [
+        "backend",
+        "frontend"
+      ],
+      "topics": [
+        "framework"
+      ],
+      "technologies": [
+        "cloudflare"
+      ],
+      "triggers": [
+        "Operational defaults for Cloudflare Workers code and configuration: handlers, bindings, Wrangler configuration, request lifetime, local development and observability. Trigger: When writing, reviewing or configuring a Cloudflare Worker, its wrangler.jsonc bindings or its local development and deployment workflow."
+      ],
+      "files": [
+        {
+          "path": "skills/cloudflare/workers/SKILL.md",
+          "sha256": "cc68dc25984075d5df8287636ffbe4c1d1ff5ce736d9c95f9ff25555bda8424d"
+        },
+        {
+          "path": "skills/shared/security/application-checks.md",
+          "sha256": "7e4f5a307899e9d1c6762b4ed7a65b67fb4541bb9c7a0c0b1cd86372d4f575ab"
+        },
+        {
+          "path": "skills/shared/security/baseline.md",
+          "sha256": "8036f1c586a4bbfc7edd0cd3fbc79b4c6bf0baca0c383fe357dec45531e65c58"
+        },
+        {
+          "path": "skills/shared/security/delivery-checks.md",
+          "sha256": "a491c23c0c07543731ac48c4ffdd863d69a251e2bb4b6a40af43dfa55a1569c7"
+        }
+      ]
+    },
+    {
       "id": "dotnet-10/api-rest-minimal-apis",
       "name": "api-rest-minimal-apis",
       "description": "REST API design and Minimal API surface rules for .NET 10 / C# 14 REST APIs, covering TypedResults, Results<T1,T2> unions, ProblemDetails (RFC 7807), URL/versioning conventions, built-in OpenAPI with Scalar, middleware ordering, and endpoint organization. Trigger: adding or modifying endpoints in Program.cs, a MapGroup extension, or endpoint extension classes; creating DTO records; configuring middleware pipeline ordering; working on OpenAPI/Scalar; mapping entities to DTOs in handlers; or designing URL structure and versioning segments.",
@@ -624,6 +780,44 @@
         {
           "path": "skills/dotnet-10/testing/SKILL.md",
           "sha256": "fd0f573e47264329281552e05e2a03634bc93e87a0f5a188ca24f0d2379c8d29"
+        }
+      ]
+    },
+    {
+      "id": "frontend/astro-7",
+      "name": "astro-7",
+      "description": "Select rendering, hydration and data boundaries for Astro 7 sites. Trigger: When changing Astro routes, interactive islands, content collections, forms or adapter-backed features.",
+      "descriptionEs": "Se aplica al definir los límites de renderizado, hidratación y acceso a datos en rutas, islas interactivas, colecciones de contenido y formularios de Astro 7.",
+      "path": "skills/frontend/astro-7",
+      "version": "1.0",
+      "scopes": [
+        "frontend"
+      ],
+      "topics": [
+        "framework"
+      ],
+      "technologies": [
+        "frontend"
+      ],
+      "triggers": [
+        "Select rendering, hydration and data boundaries for Astro 7 sites. Trigger: When changing Astro routes, interactive islands, content collections, forms or adapter-backed features."
+      ],
+      "files": [
+        {
+          "path": "skills/frontend/astro-7/SKILL.md",
+          "sha256": "f98b314669db15f151829ce5890207fc7ee2ea30124dd79605c590d5845b6196"
+        },
+        {
+          "path": "skills/shared/security/application-checks.md",
+          "sha256": "7e4f5a307899e9d1c6762b4ed7a65b67fb4541bb9c7a0c0b1cd86372d4f575ab"
+        },
+        {
+          "path": "skills/shared/security/baseline.md",
+          "sha256": "8036f1c586a4bbfc7edd0cd3fbc79b4c6bf0baca0c383fe357dec45531e65c58"
+        },
+        {
+          "path": "skills/shared/security/delivery-checks.md",
+          "sha256": "a491c23c0c07543731ac48c4ffdd863d69a251e2bb4b6a40af43dfa55a1569c7"
         }
       ]
     },
