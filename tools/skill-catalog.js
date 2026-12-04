@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const yaml = require('js-yaml');
-const scopes = { backend: ['backend'], 'dotnet-10': ['backend'], frontend: ['frontend'], apps: ['app'], shared: ['frontend', 'backend', 'app'] };
+const scopes = { backend: ['backend'], 'dotnet-10': ['backend'], frontend: ['frontend'], apps: ['app'], cloudflare: ['backend', 'frontend'], shared: ['frontend', 'backend', 'app'] };
 const topics = {
   security: 'security', general: 'architecture', architecture: 'architecture',
   dataaccess: 'data-access', requests: 'data-access', responses: 'data-access',
