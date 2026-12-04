@@ -4,6 +4,10 @@ All notable changes to this repository are documented in this file.
 
 ## Unreleased
 
+## v2.10.0 — 2026-12-04
+
+Skill catalog entries below were available from `main` as each change merged; this release versions them together with the CLI binaries. The CLI behavior is unchanged since v2.9.0.
+
 ### Added
 - Added the `cloudflare` skill domain with `AGENTS.cloudflare.md` and first-party `workers`, `d1`, `r2` and `security` skills adapted from the pinned official `cloudflare/skills` revision; added the `frontend/astro-7` skill and an Astro 7 frontend profile. Each skill follows the sanitization rubric and has a Node-only instruction contract (`test:astro-instructions`, `test:cloudflare-data-instructions`, `test:cloudflare-platform-instructions`); lint, catalog and maintainer guide now cover six skill roots.
 - Added `docs/MAINTAINING.md`, the repository maintainer workflow (owner selection, gates, first-party frontmatter versus the vendor template, conditional routes, instruction contracts, pipeline registration, records, provenance and exact lint coverage), linked from README; recorded app-skill inspirations in CREDITS without inferred revisions or licenses. `npm run test:maintainer-instructions` also checks that every instruction script runs exactly once in both default pipelines.
