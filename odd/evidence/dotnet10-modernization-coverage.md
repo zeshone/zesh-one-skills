@@ -25,6 +25,9 @@ These checks validate instruction text, routes and catalog metadata, not a .NET 
 | 14 | Missing | — | — | Missing: in-house gap |
 | 15 | Covered | `security`, `api-rest-minimal-apis` (unchanged) | — | Covered |
 
+## Open gaps by decision
+The user decided not to write catalog skills for topics 1 (IIS Hosting Bundle item), 7, 8, 11, 12 and 14: they are too project-specific and each project resolves them manually when it needs them. They remain open in the matrix above.
+
 ## Unit results
 | Unit | Contract | RED → GREEN | Notes |
 |---|---|---|---|
