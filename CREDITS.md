@@ -25,6 +25,7 @@ Los siguientes skills son de autoría propia del proyecto `zesh-one`:
 | Accesibilidad web e híbrida | `skills/shared/accessibility/` |
 | Astro 7 | `skills/frontend/astro-7/` |
 | Cloudflare (Workers, D1, R2, seguridad) | `skills/cloudflare/` |
+| .NET 10 / C# 14 (APIs, CLI, Windows Forms, migración y revisión) | `skills/dotnet-10/` |
 
 Los skills de `skills/frontend/` tienen inspiración conceptual en los originales de `gentleman-programming` pero son obras derivadas con modificaciones sustanciales — arquitectura, convenciones, ejemplos y reglas propias de Zesh-One.
 
@@ -61,6 +62,18 @@ Las skills de `skills/cloudflare/` y `skills/frontend/astro-7/` son adaptaciones
 | [incluud/astro-agent-skills](https://github.com/incluud/astro-agent-skills/tree/4b4355ecea8e) — Incluud | `4b4355ecea8e` | Conceptual: renderizado estático primero, hidratación deliberada, contenido y accesibilidad; APIs verificadas contra la documentación de Astro 7 | MIT, copyright 2026 Incluud (LICENSE inspeccionado) |
 | [astrolicious/agent-skills](https://github.com/astrolicious/agent-skills/tree/cb4839f3794189ebf35c55d3ba5d3876dff7acf0) | `cb4839f3794189ebf35c55d3ba5d3876dff7acf0` | Solo descubrimiento de temas; no se copió contenido | El repositorio no incluye archivo LICENSE; el frontmatter de su skill declara MIT, sin conclusión de licencia |
 | [midudev/autoskills](https://github.com/midudev/autoskills/blob/579bc98259b0ba5f8ce0d9702c7d761a8fbd451a/packages/autoskills/skills-map.ts) | `579bc98259b0ba5f8ce0d9702c7d761a8fbd451a` | Descubrimiento de candidatos; no se incorporó contenido | CC BY-NC 4.0 en la raíz |
+
+## Fuentes de las skills de migración, revisión, CLI y Windows Forms de .NET 10
+
+Las skills `dotnet-migrate-8-to-10`, `dotnet-code-review`, `dotnet-test-review`, `dotnet-cli` y `winforms-net10`, y las referencias nuevas de `data-access-persistence` y `performance`, son adaptaciones propias: el texto se reescribió con el formato operativo del repositorio, se verificó contra la documentación oficial de Microsoft y conserva sus enlaces. No se copiaron scripts, plugins ni archivos de referencia completos. Los registros de la adopción están en el [documento de la tarea](odd/tasks/dotnet10-migration-review-skills.md) y en la [evidencia](odd/evidence/dotnet10-migration-review-adoption.md).
+
+| Fuente | Revisión inspeccionada | Uso | Licencia declarada |
+|--------|------------------------|-----|--------------------|
+| [dotnet/skills](https://github.com/dotnet/skills/tree/39efde2d4369230af3e5f430c8c65d79e5287ea9) — .NET Foundation | `39efde2d4369230af3e5f430c8c65d79e5287ea9` | Obra derivada adaptada de `migrate-dotnet8-to-dotnet9`, `migrate-dotnet9-to-dotnet10`, `winforms-expert`, `test-review` y `optimizing-ef-core-queries`; cada skill registra su origen en `inspired-by` | MIT, copyright .NET Foundation and Contributors (LICENSE inspeccionado) |
+| [codewithmukesh/dotnet-agent-kit](https://github.com/codewithmukesh/dotnet-agent-kit/tree/8a45240877e59bba6420a6d03992f5893d52ccfd) — Mukesh Murugan | `8a45240877e59bba6420a6d03992f5893d52ccfd` | Obra derivada adaptada de `code-review` y `console-cli`; idea de auditoría de paquetes y licencias de `migrate` | MIT, copyright 2025 Mukesh Murugan (LICENSE inspeccionado) |
+| [github/awesome-copilot](https://github.com/github/awesome-copilot/blob/09282f29d6d8c7d54a4b503fb9aa02b606f49cf4/skills/system-commandline-cli/SKILL.md) — GitHub | `09282f29d6d8c7d54a4b503fb9aa02b606f49cf4` | Conceptual: organización de comandos de `system-commandline-cli` para `dotnet-cli`; las firmas se verificaron contra System.CommandLine 2.0.0 | MIT |
+| [dotnet/efcore](https://github.com/dotnet/efcore/tree/264cf7a18a6881a98d85fdf7a2796f71a846578c/.agents/skills/code-review) — .NET Foundation | `264cf7a18a6881a98d85fdf7a2796f71a846578c` | Conceptual: estándar de evidencia, evaluación independiente antes de la narrativa del PR y control de falsos positivos | MIT, copyright .NET Foundation and Contributors (LICENSE inspeccionado) |
+| [midudev/autoskills](https://github.com/midudev/autoskills/blob/a45b8d52a36c3b445cb8b9df634bf2242d7154a2/packages/autoskills/skills-map.ts) | `a45b8d52a36c3b445cb8b9df634bf2242d7154a2` | Descubrimiento de candidatos; no se incorporó contenido | CC BY-NC 4.0 en la raíz |
 
 ## Inspiraciones de las skills de apps
 

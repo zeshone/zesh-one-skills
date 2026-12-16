@@ -31,6 +31,7 @@ zesh-one-skills/
 ├── AGENTS.frontend.md
 ├── AGENTS.apps.md
 ├── AGENTS.cloudflare.md
+├── AGENTS.dotnet-10.md
 ├── skills/
 │   ├── backend/
 │   │   ├── dataaccess/
@@ -63,6 +64,21 @@ zesh-one-skills/
 │   │   ├── r2/
 │   │   ├── security/
 │   │   └── workers/
+│   ├── dotnet-10/
+│   │   ├── api-rest-minimal-apis/
+│   │   ├── architecture/
+│   │   ├── data-access-persistence/
+│   │   ├── design-patterns/
+│   │   ├── dotnet-cli/
+│   │   ├── dotnet-code-review/
+│   │   ├── dotnet-conventions/
+│   │   ├── dotnet-migrate-8-to-10/
+│   │   ├── dotnet-test-review/
+│   │   ├── observability-operations/
+│   │   ├── performance/
+│   │   ├── security/
+│   │   ├── testing/
+│   │   └── winforms-net10/
 │   └── shared/
 │       ├── accessibility/
 │       ├── cli-design/
@@ -110,6 +126,8 @@ npm run verify
 Para trabajo en la interfaz de una CLI, carga [cli-design](skills/shared/cli-design/SKILL.md) junto con el dominio que corresponda. `npm run test:cli-instructions` ejecuta sus comprobaciones de instrucciones y rutas, incluidas también en `test` y `verify`; aprobarlas no demuestra obediencia del modelo ni comportamiento ejecutable de la CLI.
 
 Para proyectos Astro 7, carga [astro-7](skills/frontend/astro-7/SKILL.md) desde la guía de frontend; para Workers, D1, R2 y seguridad de Cloudflare, usa [AGENTS.cloudflare.md](AGENTS.cloudflare.md). `npm run test:astro-instructions`, `npm run test:cloudflare-data-instructions` y `npm run test:cloudflare-platform-instructions` comprueban sus instrucciones y rutas, solo con Node; no ejecutan Astro, Wrangler ni una cuenta de Cloudflare.
+
+Para .NET 10, [AGENTS.dotnet-10.md](AGENTS.dotnet-10.md) enruta la migración de `net8.0` a `net10.0` ([dotnet-migrate-8-to-10](skills/dotnet-10/dotnet-migrate-8-to-10/SKILL.md)), la revisión de entregas ([dotnet-code-review](skills/dotnet-10/dotnet-code-review/SKILL.md) y [dotnet-test-review](skills/dotnet-10/dotnet-test-review/SKILL.md)), las CLI ([dotnet-cli](skills/dotnet-10/dotnet-cli/SKILL.md)) y Windows Forms ([winforms-net10](skills/dotnet-10/winforms-net10/SKILL.md)). `npm run test:dotnet10-platform-instructions`, `npm run test:dotnet10-review-instructions` y `npm run test:dotnet10-enrichment-instructions` comprueban sus instrucciones y rutas, solo con Node; no ejecutan un SDK de .NET, una migración, el diseñador de Windows Forms ni una revisión real.
 
 Con un SDK de .NET 10 y sus paquetes de referencia ya instalados, `npm run test:cli` ejecuta el [espécimen de aceptación de CLI ejecutable](skills/shared/cli-design/assets/line-tally/README.md). Usa estado desechable del proyecto y ninguna fuente de paquetes externa; no forma parte de la verificación predeterminada y no instala un SDK ni paquetes.
 
