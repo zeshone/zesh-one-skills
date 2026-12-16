@@ -77,6 +77,7 @@ zesh-one-skills/
 │   │   ├── observability-operations/
 │   │   ├── performance/
 │   │   ├── security/
+│   │   ├── teams-alerts/
 │   │   ├── testing/
 │   │   └── winforms-net10/
 │   └── shared/
@@ -128,6 +129,8 @@ Para trabajo en la interfaz de una CLI, carga [cli-design](skills/shared/cli-des
 Para proyectos Astro 7, carga [astro-7](skills/frontend/astro-7/SKILL.md) desde la guía de frontend; para Workers, D1, R2 y seguridad de Cloudflare, usa [AGENTS.cloudflare.md](AGENTS.cloudflare.md). `npm run test:astro-instructions`, `npm run test:cloudflare-data-instructions` y `npm run test:cloudflare-platform-instructions` comprueban sus instrucciones y rutas, solo con Node; no ejecutan Astro, Wrangler ni una cuenta de Cloudflare.
 
 Para .NET 10, [AGENTS.dotnet-10.md](AGENTS.dotnet-10.md) enruta la migración de `net8.0` a `net10.0` ([dotnet-migrate-8-to-10](skills/dotnet-10/dotnet-migrate-8-to-10/SKILL.md)), la revisión de entregas ([dotnet-code-review](skills/dotnet-10/dotnet-code-review/SKILL.md) y [dotnet-test-review](skills/dotnet-10/dotnet-test-review/SKILL.md)), las CLI ([dotnet-cli](skills/dotnet-10/dotnet-cli/SKILL.md)) y Windows Forms ([winforms-net10](skills/dotnet-10/winforms-net10/SKILL.md)). `npm run test:dotnet10-platform-instructions`, `npm run test:dotnet10-review-instructions` y `npm run test:dotnet10-enrichment-instructions` comprueban sus instrucciones y rutas, solo con Node; no ejecutan un SDK de .NET, una migración, el diseñador de Windows Forms ni una revisión real.
+
+Para modernizar APIs heredadas, las mismas rutas cubren la política de autorización de respaldo y la autorización basada en recursos ([security](skills/dotnet-10/security/SKILL.md)), la propagación de trazas y el apagado ordenado ([observability-operations](skills/dotnet-10/observability-operations/SKILL.md)), el contrato de errores RFC 9457 y la detección de cambios incompatibles entre dos compilaciones ([api-rest-minimal-apis](skills/dotnet-10/api-rest-minimal-apis/SKILL.md)), las pruebas de caracterización con instantáneas ([testing](skills/dotnet-10/testing/SKILL.md)), el patrón outbox ([data-access-persistence](skills/dotnet-10/data-access-persistence/SKILL.md)) y las alertas de Microsoft Teams ([teams-alerts](skills/dotnet-10/teams-alerts/SKILL.md)). Los scripts `npm run test:dotnet10-authz-outbox-instructions`, `npm run test:dotnet10-tracing-shutdown-instructions`, `npm run test:dotnet10-contract-errors-instructions`, `npm run test:dotnet10-characterization-instructions` y `npm run test:dotnet10-teams-alerts-instructions` comprueban esas instrucciones solo con Node.
 
 Con un SDK de .NET 10 y sus paquetes de referencia ya instalados, `npm run test:cli` ejecuta el [espécimen de aceptación de CLI ejecutable](skills/shared/cli-design/assets/line-tally/README.md). Usa estado desechable del proyecto y ninguna fuente de paquetes externa; no forma parte de la verificación predeterminada y no instala un SDK ni paquetes.
 

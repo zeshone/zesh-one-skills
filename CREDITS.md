@@ -75,6 +75,18 @@ Las skills `dotnet-migrate-8-to-10`, `dotnet-code-review`, `dotnet-test-review`,
 | [dotnet/efcore](https://github.com/dotnet/efcore/tree/264cf7a18a6881a98d85fdf7a2796f71a846578c/.agents/skills/code-review) — .NET Foundation | `264cf7a18a6881a98d85fdf7a2796f71a846578c` | Conceptual: estándar de evidencia, evaluación independiente antes de la narrativa del PR y control de falsos positivos | MIT, copyright .NET Foundation and Contributors (LICENSE inspeccionado) |
 | [midudev/autoskills](https://github.com/midudev/autoskills/blob/a45b8d52a36c3b445cb8b9df634bf2242d7154a2/packages/autoskills/skills-map.ts) | `a45b8d52a36c3b445cb8b9df634bf2242d7154a2` | Descubrimiento de candidatos; no se incorporó contenido | CC BY-NC 4.0 en la raíz |
 
+## Fuentes de la cobertura de modernización .NET
+
+La skill `teams-alerts` y las ampliaciones de `security`, `observability-operations`, `api-rest-minimal-apis`, `testing` y `data-access-persistence` son adaptaciones propias: el texto se reescribió con el formato operativo del repositorio, se ajustó a las reglas de la casa y cada API, límite o valor por defecto se verificó contra documentación primaria. La auditoría, la selección y los candidatos descartados están en la [evidencia](odd/evidence/dotnet10-modernization-coverage.md) y en el [documento de la tarea](odd/tasks/dotnet10-modernization-coverage.md).
+
+| Fuente | Revisión inspeccionada | Uso | Licencia declarada |
+|--------|------------------------|-----|--------------------|
+| [duendesoftware/duende-skills](https://github.com/duendesoftware/duende-skills/tree/ffd906b476ec1580dfbf1e73018ef942c6cf9d9f/skills/aspnetcore-authorization) — Duende Software | `ffd906b476ec1580dfbf1e73018ef942c6cf9d9f` | Obra derivada adaptada de `aspnetcore-authorization` para la política de respaldo, la lista explícita de endpoints anónimos y la autorización basada en recursos de `security` | MIT (texto del LICENSE; GitHub muestra NOASSERTION) |
+| [codewithmukesh/dotnet-agent-kit](https://github.com/codewithmukesh/dotnet-agent-kit/tree/8a45240877e59bba6420a6d03992f5893d52ccfd) — Mukesh Murugan | `8a45240877e59bba6420a6d03992f5893d52ccfd` | Obra derivada adaptada de `opentelemetry`, `error-handling`, `testing` (sección de Verify), `modular-slices` (referencia de outbox) y `messaging` | MIT |
+| [testland/qa](https://github.com/testland/qa/tree/900f609d285a5c62e43a1dd19a9e64b24a463732/plugins/qa-contract-testing/skills/openapi-contract-diff) — testland | `900f609d285a5c62e43a1dd19a9e64b24a463732` | Obra derivada adaptada de `openapi-contract-diff` para la detección de cambios incompatibles entre dos compilaciones | MIT |
+| [envoydev/alfred-code](https://github.com/envoydev/alfred-code/tree/9a8faf69f2f42d81e49e104373b583d2f658e8b9/stack/skills/dotnet-hosted-services) — envoydev and Alfred Code contributors | `9a8faf69f2f42d81e49e104373b583d2f658e8b9` | Obra derivada adaptada de `dotnet-hosted-services` para el apagado ordenado de `BackgroundService` y canales | MIT |
+| [ccheney/robust-skills](https://github.com/ccheney/robust-skills/tree/00695badae7ce0ab5b15de53279891e941f02a8a/skills/teams-adaptive-cards) — robust-skills contributors | `00695badae7ce0ab5b15de53279891e941f02a8a` | Obra derivada adaptada de `teams-adaptive-cards` para `teams-alerts`; no se incorporó su script de validación | MIT |
+
 ## Inspiraciones de las skills de apps
 
 El metadato `inspired-by` de las skills de apps registra estas etiquetas. No se registró una URL de origen verificada, por lo que se conservan como identificadores sin enlace.

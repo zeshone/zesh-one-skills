@@ -51,7 +51,7 @@ test('existing .NET architecture and testing routes remain intact', () => {
   assert.match(read(guides[0]), /\| Architecture, project structure, feature scaffolding \| `net8-apirest-general` \|/);
   assert.match(read(guides[0]), /\| Unit tests \(xUnit, NSubstitute, FluentAssertions\) \| `net8-apirest-testing-unit` \|/);
   assert.match(read(guides[1]), /\| Project structure, contextual architecture choice, CLI\/worker applicability, layering, boundary\/seam placement \| `architecture` \|/);
-  assert.match(read(guides[1]), /\| Tests, RealPg\/Testcontainers, `FakeTimeProvider`, xUnit, test naming, coverage strategy \| `testing` \|/);
+  assert.match(read(guides[1]), /\| Tests, RealPg\/Testcontainers, `FakeTimeProvider`, xUnit, [^|]*test naming, coverage strategy \| `testing` \|/);
 });
 
 test('instruction checks join both default pipelines without requiring .NET', () => {

@@ -24,12 +24,13 @@ When adopting this guide, include `skills/shared/security/` alongside `skills/do
 | Upgrading `net8.0` projects to `net10.0`: SDK/TFM, packages, .NET 9 and .NET 10 breaking changes, rollout and rollback | [`dotnet-migrate-8-to-10`](skills/dotnet-10/dotnet-migrate-8-to-10/SKILL.md) |
 | Reviewing a pull request, branch or developer delivery | [`dotnet-code-review`](skills/dotnet-10/dotnet-code-review/SKILL.md) |
 | Reviewing or grading the tests in a delivery | [`dotnet-test-review`](skills/dotnet-10/dotnet-test-review/SKILL.md) |
-| Minimal API endpoints, TypedResults, ProblemDetails, routing/versioning, OpenAPI/Scalar, middleware order | `api-rest-minimal-apis` |
-| EF Core, DbContext, migrations, raw SQL, `ISqlExecutor` ports | `data-access-persistence` |
-| Auth, JWT signing, password hashing, TOTP, CSRF, CORS, rate limiting, security headers, secrets, dependency/infra/CI security | [`security`](skills/dotnet-10/security/SKILL.md) (.NET 10) |
-| Tests, RealPg/Testcontainers, `FakeTimeProvider`, xUnit, test naming, coverage strategy | `testing` |
+| Minimal API endpoints, TypedResults, ProblemDetails/`IExceptionHandler`, routing/versioning, OpenAPI/Scalar, contract breaking-change diff, middleware order | `api-rest-minimal-apis` |
+| EF Core, DbContext, migrations, raw SQL, `ISqlExecutor` ports, transactional outbox | `data-access-persistence` |
+| Auth, authorization fallback policy and resource-based checks (BOLA/IDOR), JWT signing, password hashing, TOTP, CSRF, CORS, rate limiting, security headers, secrets, dependency/infra/CI security | [`security`](skills/dotnet-10/security/SKILL.md) (.NET 10) |
+| Tests, RealPg/Testcontainers, `FakeTimeProvider`, xUnit, characterization and snapshot tests, test naming, coverage strategy | `testing` |
 | Performance, AOT/trimming posture, async I/O, query projections, allocations, pooling | `performance` |
-| Serilog logging, OpenTelemetry posture, health checks, `BackgroundService` lifecycle, deploy/migration ops | `observability-operations` |
+| Serilog logging, OpenTelemetry tracing and propagation, health checks, `BackgroundService` lifecycle and graceful shutdown, deploy/migration ops | `observability-operations` |
+| Microsoft Teams alerts: Workflows webhooks, Adaptive Cards, throttling | [`teams-alerts`](skills/dotnet-10/teams-alerts/SKILL.md) |
 | Result discriminated unions, Options pattern, DI lifetimes, conditional service selection, exception mapping | `design-patterns` |
 
 ## Architecture is a per-project choice (not a fixed mandate)
@@ -41,7 +42,7 @@ When adopting this guide, include `skills/shared/security/` alongside `skills/do
 ## Operational Defaults (within the applicable capability)
 For a CLI/worker without HTTP or persistence, skip endpoint/middleware/database recipes and their dependencies. Use the architecture skill's CLI output/logging distinction; this does not remove validation or sensitive-data safeguards.
 - Model expected errors with `Result` discriminated unions (sealed records); reserve exceptions for unexpected infrastructure failures. On enumeration-sensitive paths, `Failure` carries no distinguishing reason.
-- Return `TypedResults` with explicit `Results<...>` unions, and emit `ProblemDetails` (RFC 7807) on every endpoint and middleware short-circuit.
+- Return `TypedResults` with explicit `Results<...>` unions, and emit `ProblemDetails` (RFC 9457) on every endpoint and middleware short-circuit.
 - Map manually (positional record constructors / EF `.Select()` projections). Validate by hand through the `Result` pattern at the service boundary.
 - Organize endpoints in per-feature/per-module groups via static `IEndpointRouteBuilder` extension methods (`app.MapXxxEndpoints()`) — this works in any assembly layout.
 - Read time via `TimeProvider`, log via Serilog (`ILogger<T>` + named templates), and load secrets/connection strings from environment variables only.
