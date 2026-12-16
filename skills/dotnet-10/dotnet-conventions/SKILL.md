@@ -12,7 +12,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: Zesh-One
-  version: "2.1"
+  version: "2.2"
 allowed-tools: Read Edit Write Bash Glob Grep
 ---
 
@@ -32,6 +32,10 @@ allowed-tools: Read Edit Write Bash Glob Grep
 **Don't**: pin to a numeric `LangVersion` or override per-project without a documented comment.  
 **Why**: pinning breaks C# 14 features; per-project overrides create drift.
 
+**Do**: pin a serviced 10.0.x SDK in `global.json` and pin `Microsoft.*`, EF Core and Npgsql packages to 10.0.x (in `Directory.Packages.props` when Central Package Management is used).  
+**Don't**: run `dotnet add package` without `--version` or accept a wildcard major.  
+**Why**: with .NET 11 released, an unversioned add can resolve 11.x packages that require a newer runtime than the `net10.0` target.
+
 ### C# 14 Language Features
 
 **Do**: use extension blocks for all new extension members (supports properties, indexers, operators, static members).  
@@ -42,9 +46,17 @@ allowed-tools: Read Edit Write Bash Glob Grep
 **Don't**: declare `private T _field;` when the only use is backing the property.  
 **Why**: eliminates boilerplate and keeps the property self-contained.
 
+**Do**: when an accessor must reach a member that is literally named `field`, write `this.field` or `@field`.  
+**Don't**: assume existing accessors keep binding `field` to that member after the upgrade.  
+**Why**: in C# 14, `field` inside an accessor binds to the synthesized backing field (warning CS9258; a local named `field` is error CS9272).
+
 **Do**: use null-conditional assignment — `obj?.Prop = value;`, `list?[0] = value;`, `obj?.Counter += 1;`.  
 **Don't**: write `if (obj != null) obj.Prop = value;`.  
 **Why**: it's the C# 14 canonical form; the old pattern adds noise and misleads reviewers.
+
+**Do**: when a call becomes ambiguous or changes overload after the upgrade, make the intent explicit (`.AsSpan()`, `.AsEnumerable()` or the static `Enumerable.X(...)` form).  
+**Don't**: pass covariant arrays (`object[]` holding `string[]`) where a new `Span<T>` overload now applies.  
+**Why**: C# 14 first-class span conversions make `Span<T>`/`ReadOnlySpan<T>` overloads applicable in more calls; xUnit `Assert.Equal(array, array)` can turn ambiguous, and covariant arrays can throw `ArrayTypeMismatchException` at runtime.
 
 ### Async / Cancellation
 
@@ -185,12 +197,10 @@ Exception: `DataAnnotations` + `ValidateDataAnnotations()` remain acceptable ONL
 - FakeTimeProvider, xUnit, Testcontainers, test naming: [../testing/SKILL.md](../testing/SKILL.md)
 - Architecture selection framework and layout options: [../architecture/SKILL.md](../architecture/SKILL.md)
 - Result pattern, Options, DI lifetimes deep-dive: [../design-patterns/SKILL.md](../design-patterns/SKILL.md)
+- [C# compiler breaking changes in .NET 10](https://github.com/dotnet/roslyn/blob/main/docs/compilers/CSharp/Compiler%20Breaking%20Changes%20-%20DotNet%2010.md)
 
 ## Changelog
 
-### v2.1 — 2026-07-10
-- Removed the context-runner / tenant-scoping seam references and the anemic-because-the-database-is-the-invariant-enforcer framing from the Orchestration and Domain Model sections; this collection no longer targets multi-tenant RLS.
-  - Removed the Mapster source-generator carve-out from Constraints & Tradeoffs to align with the collection-wide mapper ban.
-
-### v2.0 — 2026-07-10
-- Generalized for any .NET 10 project; removed project-specific mandates and decisions; layout and multi-tenant guidance aligned with the architecture selection framework.
+- v2.2 — 2026-12-16: Added 10.0.x SDK/package pinning and the C# 14 `field` binding and span overload-resolution rules.
+- v2.1 — 2026-07-10: Removed tenant-scoping references and the Mapster carve-out.
+- v2.0 — 2026-07-10: Generalized for any .NET 10 project.
