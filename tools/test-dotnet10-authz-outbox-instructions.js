@@ -16,20 +16,21 @@ const text = Object.fromEntries(Object.entries(files).map(([key, file]) => [key,
 const includes = (value, parts) => parts.forEach(part => assert.ok(value.includes(part), `Missing: ${part}`));
 const frontmatter = value => (value.match(/^---\r?\n([\s\S]*?)\r?\n---/) || [])[1] || '';
 const body = value => value.replace(/^---\r?\n[\s\S]*?\r?\n---/, '');
-const SHA_AUTHZ = 'duendesoftware/duende-skills/tree/ffd906b476ec1580dfbf1e73018ef942c6cf9d9f/skills/aspnetcore-authorization';
-const SHA_OUTBOX = 'codewithmukesh/dotnet-agent-kit/blob/8a45240877e59bba6420a6d03992f5893d52ccfd/skills/modular-slices/references/outbox.md';
+const AUTHZ_SOURCE_PIN = 'duendesoftware/duende-skills/tree/ffd906b476ec1580dfbf1e73018ef942c6cf9d9f/skills/aspnetcore-authorization';
+const OUTBOX_SOURCE_PIN = 'codewithmukesh/dotnet-agent-kit/blob/8a45240877e59bba6420a6d03992f5893d52ccfd/skills/modular-slices/references/outbox.md';
 
 test('security and data skills stay within the ceiling with frozen descriptions and pinned sources', () => {
   for (const key of ['security', 'data']) {
+    assert.ok(text[key].trim().length > 0, `${files[key]}: missing or empty`);
     const lines = text[key].split(/\r?\n/).length;
-    assert.ok(lines > 0 && lines <= 220, `${files[key]}: ${lines} lines`);
+    assert.ok(lines <= 220, `${files[key]}: ${lines} lines`);
   }
-  includes(frontmatter(text.security), ['security rules for .NET 10 Minimal API backends'.replace('security', 'Security'),
+  includes(frontmatter(text.security), ['Security rules for .NET 10 Minimal API backends',
     'no-leakage error design.', 'input validation, account enumeration, ProblemDetails error, token storage, dependencies, infrastructure, CI/CD.']);
   includes(frontmatter(text.data), ['EF Core 10 + Npgsql data-access rules for .NET 10 REST APIs',
     'Trigger: DbContext, EF Core, IEntityTypeConfiguration, migration, Npgsql, AsNoTracking,']);
-  assert.ok(frontmatter(text.security).includes(SHA_AUTHZ), 'security inspired-by pin');
-  assert.ok(frontmatter(text.data).includes(SHA_OUTBOX), 'data inspired-by pin');
+  assert.ok(frontmatter(text.security).includes(AUTHZ_SOURCE_PIN), 'security inspired-by pin');
+  assert.ok(frontmatter(text.data).includes(OUTBOX_SOURCE_PIN), 'data inspired-by pin');
   assert.ok(frontmatter(text.data).includes('optimizing-ef-core-queries'), 'existing data source kept');
 });
 
@@ -82,4 +83,9 @@ test('relative links in the touched files resolve', () => {
       assert.ok(fs.existsSync(path.resolve(dir, match[1])), `${files[key]}: broken link ${match[1]}`);
     }
   }
+});
+
+test('outbox reference keeps one LastError rule that never stores exception messages', () => {
+  includes(text.outbox, ['`LastError` holds the exception type only']);
+  assert.ok(!text.outbox.includes('short bounded message'), 'conflicting LastError rule');
 });

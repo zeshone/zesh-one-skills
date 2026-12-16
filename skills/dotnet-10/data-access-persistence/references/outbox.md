@@ -86,7 +86,7 @@ internal sealed class OutboxRelay(IServiceScopeFactory scopes, IOptions<OutboxOp
 - `FOR UPDATE SKIP LOCKED` makes concurrent relay instances (several IIS workers, several hosts) skip rows another transaction has locked, so no row is relayed twice at the same time. PostgreSQL documents it as unsuitable for general consistency but right for queue-like tables.
 - Keep `BatchSize` small (tens): rows stay locked while publishing. For slow partners, shorten the lock by claiming rows (set `NextAttemptAt` a lease into the future in a short transaction), publishing outside it, then marking them sent.
 - Register with `AddHostedService<OutboxRelay>()` and `OutboxOptions` validated on start (`PollInterval`, `BatchSize`, `MaxAttempts`, `FirstRetryDelay`, `MaxRetryDelay`). All timestamps come from `TimeProvider`, never `DateTime.UtcNow`.
-- `LastError` holds the exception type (and at most a short bounded message); never the payload or credentials.
+- `LastError` holds the exception type only, as `Fail` stores it: exception messages can echo payload data or credentials. Put diagnostic detail in structured logs that follow the logging redaction rules.
 
 ## 3. Delivery guarantee and idempotent consumers
 
