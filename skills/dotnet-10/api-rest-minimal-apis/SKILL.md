@@ -11,7 +11,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: Zesh-One
-  version: "2.1"
+  version: "2.2"
 allowed-tools: Read Edit Write Bash Glob Grep
 ---
 
@@ -150,6 +150,14 @@ Critical: `UseAuthentication` MUST precede `UseAuthorization`. Do NOT call `app.
 
 > **Cross-ref — request logging placement**: the exact position of the request-logging middleware (`UseSerilogRequestLogging` or equivalent) in the pipeline is owned by the **observability-operations** skill — see there for placement details.
 
+### Rule 16 — Do: one OpenAPI document per API version and review the committed contract diff; Don't: ship a contract change unreviewed
+
+- Register a document per version (`AddOpenApi("v1")`, `AddOpenApi("v2")`) and select endpoints with `ShouldInclude` by version group.
+- .NET 10 generates OpenAPI 3.1 by default; set `OpenApiOptions.OpenApiVersion` to 3.0 only when a named consumer or client generator cannot read 3.1, and record the reason.
+- Document, operation and schema transformers written for Microsoft.OpenApi 1.x must be updated to the 2.x object model.
+
+**Why**: 3.1 changes schema shapes (for example `nullable` becomes a `null` type entry), so generated clients can break while the API compiles; the committed `docs/openapi*.json` diff is where reviewers see it.
+
 ## Constraints & Tradeoffs
 
 - **Security headers (HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, CSP)** are owned by the **security** skill. Note: for JSON-only APIs, CSP is often handled at the reverse proxy — check the security skill before adding CSP middleware.
@@ -185,7 +193,8 @@ Critical: `UseAuthentication` MUST precede `UseAuthorization`. Do NOT call `app.
 1. **Start here**: `Critical Patterns` — the decisions agents most commonly get wrong.
 2. **If reviewing a security-sensitive flow**: rules 7 and 12 (enumeration-oracle prevention, validation gate timing).
 3. **If reviewing middleware or pipeline changes**: rule 15 and `Constraints & Tradeoffs` (CORS, rate limiting, caching).
-4. **If a neighboring layer is involved**: consult `Resources` for data-access/transaction boundaries, auth configuration, or testing guidance.
+4. **If a change touches versions or the OpenAPI contract**: rule 16; outbound HTTP retries and response caching live in the performance skill's [resilience-and-caching.md](../performance/references/resilience-and-caching.md).
+5. **If a neighboring layer is involved**: consult `Resources` for data-access/transaction boundaries, auth configuration, or testing guidance.
 
 ## Resources
 
@@ -197,11 +206,10 @@ Critical: `UseAuthentication` MUST precede `UseAuthorization`. Do NOT call `app.
 - Result discriminated unions, error mapping, manual mapping: [`../design-patterns/SKILL.md`](../design-patterns/SKILL.md)
 - Microsoft Learn — Minimal APIs overview: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/overview
 - Microsoft Learn — OpenAPI in ASP.NET Core (.NET 9+): https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/overview
+- Microsoft Learn — What's new in ASP.NET Core 10 (OpenAPI 3.1): https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-10.0
 
 ## Changelog
 
-### v2.1 — 2026-07-10
-- Removed multi-tenant references — the tenancy-seam clauses in the validation (Rule 12) and MediatR (Rule 13) rules, the wildcard-tenant-subdomain CORS example, and the multi-tenant URL path examples; this collection no longer targets multi-tenant RLS.
-
-### v2.0 — 2026-07-10
-- Generalized for any .NET 10 project; removed project-specific mandates and decisions; endpoint organization aligned with the architecture selection framework.
+- v2.2 — 2026-12-16: Added Rule 16 (per-version OpenAPI 3.1 documents and contract diff review).
+- v2.1 — 2026-07-10: Removed multi-tenant references.
+- v2.0 — 2026-07-10: Generalized for any .NET 10 project.

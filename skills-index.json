@@ -527,7 +527,7 @@
       "description": "REST API design and Minimal API surface rules for .NET 10 / C# 14 REST APIs, covering TypedResults, Results<T1,T2> unions, ProblemDetails (RFC 7807), URL/versioning conventions, built-in OpenAPI with Scalar, middleware ordering, and endpoint organization. Trigger: adding or modifying endpoints in Program.cs, a MapGroup extension, or endpoint extension classes; creating DTO records; configuring middleware pipeline ordering; working on OpenAPI/Scalar; mapping entities to DTOs in handlers; or designing URL structure and versioning segments.",
       "descriptionEs": "Reglas de diseño REST y superficie Minimal API para APIs de .NET 10 / C# 14: TypedResults, uniones Results<T1,T2>, ProblemDetails (RFC 7807), convenciones de URL/versionado, OpenAPI integrado con Scalar, orden del middleware y organización de endpoints. Se aplica al añadir o modificar endpoints en Program.cs, extensiones MapGroup o clases de extensión de endpoints; crear records DTO; ordenar el pipeline de middleware; trabajar con OpenAPI/Scalar; mapear entidades a DTOs en handlers; o diseñar URLs y segmentos de versionado.",
       "path": "skills/dotnet-10/api-rest-minimal-apis",
-      "version": "2.1",
+      "version": "2.2",
       "scopes": [
         "backend"
       ],
@@ -543,7 +543,7 @@
       "files": [
         {
           "path": "skills/dotnet-10/api-rest-minimal-apis/SKILL.md",
-          "sha256": "d4f3abbac448f13393f42998ab63bab7c5047ca0eb420bfbe1f2bc0e298b2680"
+          "sha256": "62a0f73721256c37bf3388b7e26b7747bf494e9e84064baac540fa12ce4f455b"
         }
       ]
     },
@@ -595,7 +595,7 @@
       "description": "EF Core 10 + Npgsql data-access rules for .NET 10 REST APIs: DbContext registration, entity configuration, query patterns, migrations, raw SQL, and testing against real Postgres. Trigger: DbContext, EF Core, IEntityTypeConfiguration, migration, Npgsql, AsNoTracking, .Select() projection, raw SQL, ExecuteSqlRawAsync, BackgroundService data access.",
       "descriptionEs": "Reglas de acceso a datos con EF Core 10 + Npgsql para APIs REST de .NET 10: registro de DbContext, configuración de entidades, patrones de consulta, migraciones, SQL directo y pruebas con Postgres real. Se aplica a DbContext, EF Core, IEntityTypeConfiguration, migraciones, Npgsql, AsNoTracking, proyecciones .Select(), SQL directo, ExecuteSqlRawAsync y acceso a datos desde BackgroundService.",
       "path": "skills/dotnet-10/data-access-persistence",
-      "version": "2.1",
+      "version": "2.2",
       "scopes": [
         "backend"
       ],
@@ -611,7 +611,11 @@
       "files": [
         {
           "path": "skills/dotnet-10/data-access-persistence/SKILL.md",
-          "sha256": "448bb25182bc7f94354047a2641d93df04d2ce3f6fd9c2de2bc3aa0396ad1201"
+          "sha256": "9019854d59875fa853257c5c34c1400b955ed53ab5914f3368f665dd90954c96"
+        },
+        {
+          "path": "skills/dotnet-10/data-access-persistence/references/ef-query-review.md",
+          "sha256": "df9a4839e9f3ad8e05845d4de72d3bea75623b392f5dcff6ba01aa8e7432187d"
         }
       ]
     },
@@ -642,12 +646,92 @@
       ]
     },
     {
+      "id": "dotnet-10/dotnet-cli",
+      "name": "dotnet-cli",
+      "description": "Implement and ship .NET 10 command-line tools without breaking automation. Trigger: When changing System.CommandLine actions, console streams, cancellation, file-based apps or CLI packaging.",
+      "descriptionEs": "Se aplica al implementar y publicar herramientas de línea de comandos en .NET 10 con salida automatizable y cancelación segura.",
+      "path": "skills/dotnet-10/dotnet-cli",
+      "version": "1.0",
+      "scopes": [
+        "backend"
+      ],
+      "topics": [
+        "cli"
+      ],
+      "technologies": [
+        "dotnet-10"
+      ],
+      "triggers": [
+        "Implement and ship .NET 10 command-line tools without breaking automation. Trigger: When changing System.CommandLine actions, console streams, cancellation, file-based apps or CLI packaging."
+      ],
+      "files": [
+        {
+          "path": "skills/dotnet-10/dotnet-cli/SKILL.md",
+          "sha256": "03cce408afb9342c2aa4ad4b6082b5e95e260d7f1df0a6e884ee5b0cf2fb6263"
+        },
+        {
+          "path": "skills/shared/security/application-checks.md",
+          "sha256": "7e4f5a307899e9d1c6762b4ed7a65b67fb4541bb9c7a0c0b1cd86372d4f575ab"
+        },
+        {
+          "path": "skills/shared/security/baseline.md",
+          "sha256": "8036f1c586a4bbfc7edd0cd3fbc79b4c6bf0baca0c383fe357dec45531e65c58"
+        },
+        {
+          "path": "skills/shared/security/delivery-checks.md",
+          "sha256": "a491c23c0c07543731ac48c4ffdd863d69a251e2bb4b6a40af43dfa55a1569c7"
+        }
+      ]
+    },
+    {
+      "id": "dotnet-10/dotnet-code-review",
+      "name": "dotnet-code-review",
+      "description": "Evidence-based review of C#/.NET 10 deliveries (pull requests, branches or local changes) for REST APIs, CLIs and Windows Forms apps: immutable review surface, blast-radius depth, routing to the owning skill, house-rule blockers and severity-ranked findings with proof. Trigger: When asked to review, critique or check a .NET pull request, branch, diff or developer delivery before merge.",
+      "descriptionEs": "Se aplica al revisar un pull request, rama o entrega de C#/.NET 10 antes de integrarla, con hallazgos por severidad y evidencia.",
+      "path": "skills/dotnet-10/dotnet-code-review",
+      "version": "1.0",
+      "scopes": [
+        "backend"
+      ],
+      "topics": [
+        "collaboration"
+      ],
+      "technologies": [
+        "dotnet-10"
+      ],
+      "triggers": [
+        "Evidence-based review of C#/.NET 10 deliveries (pull requests, branches or local changes) for REST APIs, CLIs and Windows Forms apps: immutable review surface, blast-radius depth, routing to the owning skill, house-rule blockers and severity-ranked findings with proof. Trigger: When asked to review, critique or check a .NET pull request, branch, diff or developer delivery before merge."
+      ],
+      "files": [
+        {
+          "path": "skills/dotnet-10/dotnet-code-review/SKILL.md",
+          "sha256": "76f8d6d636cd4c8499376e000432cb57f796a86891c85749e5185356c74cd0a8"
+        },
+        {
+          "path": "skills/dotnet-10/dotnet-code-review/references/review-dimensions.md",
+          "sha256": "db88548ecfc1897082903336b267b5d487071a03f9a1251af6fbd9cff9be96e0"
+        },
+        {
+          "path": "skills/shared/security/application-checks.md",
+          "sha256": "7e4f5a307899e9d1c6762b4ed7a65b67fb4541bb9c7a0c0b1cd86372d4f575ab"
+        },
+        {
+          "path": "skills/shared/security/baseline.md",
+          "sha256": "8036f1c586a4bbfc7edd0cd3fbc79b4c6bf0baca0c383fe357dec45531e65c58"
+        },
+        {
+          "path": "skills/shared/security/delivery-checks.md",
+          "sha256": "a491c23c0c07543731ac48c4ffdd863d69a251e2bb4b6a40af43dfa55a1569c7"
+        }
+      ]
+    },
+    {
       "id": "dotnet-10/dotnet-conventions",
       "name": "dotnet-conventions",
       "description": "C# 14 and .NET 10 code-level conventions covering language style, async, nullable, XML docs, naming, SOLID, Result pattern, and timestamp handling for AOT-first, minimal-dependency .NET 10 REST APIs. Trigger: any .cs or .csproj file read or modified; keywords nullable, async, await, extension block, field keyword, null-conditional assignment, DateTime.Now, TimeProvider, Result pattern, discriminated union, TypedResults, ProblemDetails, IOptions, ValidateOnStart, primary constructor; phrases indicating mapping (AutoMapper, Mapster), mediation (MediatR, IMediator), or validation libraries (FluentValidation, AbstractValidator).",
       "descriptionEs": "Convenciones de código C# 14 y .NET 10: estilo, async, nullable, documentación XML, nombres, SOLID, patrón Result y marcas de tiempo para APIs REST que priorizan AOT y dependencias mínimas. Se aplica al leer o modificar archivos .cs o .csproj; nullable, async, await, bloques de extensión, palabra clave field, asignación condicional de nulos, DateTime.Now, TimeProvider, patrón Result, uniones discriminadas, TypedResults, ProblemDetails, IOptions, ValidateOnStart, constructores primarios; mapeo (AutoMapper, Mapster), mediación (MediatR, IMediator) o bibliotecas de validación (FluentValidation, AbstractValidator).",
       "path": "skills/dotnet-10/dotnet-conventions",
-      "version": "2.1",
+      "version": "2.2",
       "scopes": [
         "backend"
       ],
@@ -663,7 +747,83 @@
       "files": [
         {
           "path": "skills/dotnet-10/dotnet-conventions/SKILL.md",
-          "sha256": "da57c63c1474aeedb87f8e7daf23275dad4d6c959f8988353fe73b2703328474"
+          "sha256": "8d528bffbefbb0e719e28a7efe0832311600867edb45296fc06274c7824f2c3e"
+        }
+      ]
+    },
+    {
+      "id": "dotnet-10/dotnet-migrate-8-to-10",
+      "name": "dotnet-migrate-8-to-10",
+      "description": "Plan and verify a direct .NET 8 to .NET 10 upgrade for REST APIs, CLIs and Windows Forms. Trigger: When retargeting .NET 8 projects or diagnosing .NET 9 and 10 compatibility breaks.",
+      "descriptionEs": "Guía la migración directa de .NET 8 a .NET 10 y verifica compatibilidad, publicación y reversión de API REST, CLI y aplicaciones de Windows Forms.",
+      "path": "skills/dotnet-10/dotnet-migrate-8-to-10",
+      "version": "1.0",
+      "scopes": [
+        "backend"
+      ],
+      "topics": [
+        "framework"
+      ],
+      "technologies": [
+        "dotnet-10"
+      ],
+      "triggers": [
+        "Plan and verify a direct .NET 8 to .NET 10 upgrade for REST APIs, CLIs and Windows Forms. Trigger: When retargeting .NET 8 projects or diagnosing .NET 9 and 10 compatibility breaks."
+      ],
+      "files": [
+        {
+          "path": "skills/dotnet-10/dotnet-migrate-8-to-10/SKILL.md",
+          "sha256": "92dd13cb3abe8cf26e1a941688ff035679250c38d803edb47529d7e6e262ffdc"
+        },
+        {
+          "path": "skills/dotnet-10/dotnet-migrate-8-to-10/references/net10-breaking-changes.md",
+          "sha256": "a88cb88771d528011fd7be22d1f78b5736a9b73245703c2be07109dbe72eff65"
+        },
+        {
+          "path": "skills/dotnet-10/dotnet-migrate-8-to-10/references/net9-breaking-changes.md",
+          "sha256": "f0cb00d8abe6297508f3fe651d276b0c92386264e736abed7065686e3efcdce2"
+        },
+        {
+          "path": "skills/shared/security/application-checks.md",
+          "sha256": "7e4f5a307899e9d1c6762b4ed7a65b67fb4541bb9c7a0c0b1cd86372d4f575ab"
+        },
+        {
+          "path": "skills/shared/security/baseline.md",
+          "sha256": "8036f1c586a4bbfc7edd0cd3fbc79b4c6bf0baca0c383fe357dec45531e65c58"
+        },
+        {
+          "path": "skills/shared/security/delivery-checks.md",
+          "sha256": "a491c23c0c07543731ac48c4ffdd863d69a251e2bb4b6a40af43dfa55a1569c7"
+        }
+      ]
+    },
+    {
+      "id": "dotnet-10/dotnet-test-review",
+      "name": "dotnet-test-review",
+      "description": "Read-only review of the tests that come with a .NET 10 delivery: bounded scope, a Pass/Failed/Uncertain decision per test, a secondary A–F quality grade and house testing rules applied as findings. Trigger: When reviewing, grading or auditing xUnit tests in a pull request, branch or named test files.",
+      "descriptionEs": "Se aplica al revisar o calificar las pruebas xUnit de un pull request, rama o archivos de prueba indicados, sin ejecutarlas.",
+      "path": "skills/dotnet-10/dotnet-test-review",
+      "version": "1.0",
+      "scopes": [
+        "backend"
+      ],
+      "topics": [
+        "testing"
+      ],
+      "technologies": [
+        "dotnet-10"
+      ],
+      "triggers": [
+        "Read-only review of the tests that come with a .NET 10 delivery: bounded scope, a Pass/Failed/Uncertain decision per test, a secondary A–F quality grade and house testing rules applied as findings. Trigger: When reviewing, grading or auditing xUnit tests in a pull request, branch or named test files."
+      ],
+      "files": [
+        {
+          "path": "skills/dotnet-10/dotnet-test-review/SKILL.md",
+          "sha256": "109ba2ad659b219dbd437be113598225a01e18321d085206993f6469b5d1c2ae"
+        },
+        {
+          "path": "skills/dotnet-10/dotnet-test-review/references/grading-rubric.md",
+          "sha256": "081b7fd5ac7777de0249aed161afe532b0bf9f84cce05da6abdae020e28bd56b"
         }
       ]
     },
@@ -699,7 +859,7 @@
       "description": "Performance and efficiency rules for .NET 10 / EF Core / Minimal API backends, covering async correctness, EF query patterns, allocation management, HTTP resilience, channels, and connection-pool safety. Trigger: performance, efficiency, allocation, AsNoTracking, N+1 query, projection, Select DTO, HttpClient, IHttpClientFactory, AddStandardResilienceHandler, Channel, backpressure, BoundedChannel, StringBuilder, Span, async void, blocking async, GetAwaiter, .Result, .Wait, CancellationToken, stoppingToken, Interlocked, ConcurrentDictionary, caching, IMemoryCache, connection pool, AddDbContextPool.",
       "descriptionEs": "Reglas de rendimiento y eficiencia para backends .NET 10 / EF Core / Minimal API: uso correcto de async, consultas EF, gestión de asignaciones, resiliencia HTTP, canales y seguridad del pool de conexiones. Se aplica a rendimiento, eficiencia, asignaciones, AsNoTracking, consultas N+1, proyecciones, Select DTO, HttpClient, IHttpClientFactory, AddStandardResilienceHandler, Channel, backpressure, BoundedChannel, StringBuilder, Span, async void, bloqueo de async, GetAwaiter, .Result, .Wait, CancellationToken, stoppingToken, Interlocked, ConcurrentDictionary, caché, IMemoryCache, pool de conexiones y AddDbContextPool.",
       "path": "skills/dotnet-10/performance",
-      "version": "2.1",
+      "version": "2.2",
       "scopes": [
         "backend"
       ],
@@ -715,7 +875,11 @@
       "files": [
         {
           "path": "skills/dotnet-10/performance/SKILL.md",
-          "sha256": "815c2dec4bc997716a992c270c07f59370e966ea72687436a0374a34f5f18598"
+          "sha256": "4f60f79e5561ffdbac4ddf6e653f715b2ac25406130636202daa716c245c7d52"
+        },
+        {
+          "path": "skills/dotnet-10/performance/references/resilience-and-caching.md",
+          "sha256": "09521853c5e0985ad932c756f780541e9634555f23f7973c8fba35b3fbeb3a4b"
         }
       ]
     },
@@ -780,6 +944,44 @@
         {
           "path": "skills/dotnet-10/testing/SKILL.md",
           "sha256": "fd0f573e47264329281552e05e2a03634bc93e87a0f5a188ca24f0d2379c8d29"
+        }
+      ]
+    },
+    {
+      "id": "dotnet-10/winforms-net10",
+      "name": "winforms-net10",
+      "description": "Keep .NET 10 Windows Forms changes designer-safe, responsive and accessible. Trigger: When editing WinForms startup, forms, controls, bindings, clipboard or drag-and-drop behavior.",
+      "descriptionEs": "Se aplica al cambiar el inicio, el diseñador, los controles, el enlace de datos o el portapapeles de Windows Forms en .NET 10.",
+      "path": "skills/dotnet-10/winforms-net10",
+      "version": "1.0",
+      "scopes": [
+        "backend"
+      ],
+      "topics": [
+        "framework"
+      ],
+      "technologies": [
+        "dotnet-10"
+      ],
+      "triggers": [
+        "Keep .NET 10 Windows Forms changes designer-safe, responsive and accessible. Trigger: When editing WinForms startup, forms, controls, bindings, clipboard or drag-and-drop behavior."
+      ],
+      "files": [
+        {
+          "path": "skills/dotnet-10/winforms-net10/SKILL.md",
+          "sha256": "ff678879e87fe563eb992ec0bee280ccc2b16ad7e8a16f7d14309de91d07839e"
+        },
+        {
+          "path": "skills/shared/security/application-checks.md",
+          "sha256": "7e4f5a307899e9d1c6762b4ed7a65b67fb4541bb9c7a0c0b1cd86372d4f575ab"
+        },
+        {
+          "path": "skills/shared/security/baseline.md",
+          "sha256": "8036f1c586a4bbfc7edd0cd3fbc79b4c6bf0baca0c383fe357dec45531e65c58"
+        },
+        {
+          "path": "skills/shared/security/delivery-checks.md",
+          "sha256": "a491c23c0c07543731ac48c4ffdd863d69a251e2bb4b6a40af43dfa55a1569c7"
         }
       ]
     },

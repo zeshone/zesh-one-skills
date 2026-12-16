@@ -17,7 +17,7 @@ En la raíz del repositorio encontrarás los archivos de instrucciones de agente
 | Archivo | Cuándo usarlo |
 |---------|---------------|
 | `AGENTS.backend.md` | Proyectos backend .NET 8 REST API (recomendado como punto de partida) |
-| `AGENTS.dotnet-10.md` | .NET 10 / C# 14: API, CLI o worker; recetas HTTP solo para APIs |
+| `AGENTS.dotnet-10.md` | .NET 10 / C# 14: API, CLI, worker o Windows Forms; recetas HTTP solo para APIs |
 | `AGENTS.frontend.md` | React SPA o Next.js; conserva el runtime instalado y su flujo de datos |
 | `AGENTS.apps.md` | Angular/Ionic/Capacitor; verifica las versiones y convenciones del proyecto |
 | `AGENTS.cloudflare.md` | Cloudflare Workers con D1 y R2; verifica la versión de Wrangler, la fecha de compatibilidad y los bindings |
@@ -39,7 +39,7 @@ cp AGENTS.frontend.md /ruta/a/tu-proyecto/AGENTS.md
 Los skills están organizados en seis dominios bajo `skills/`:
 
 - `skills/backend/` — Arquitectura, acceso a datos, logging, responses, seguridad, pruebas y más para .NET 8 REST API
-- `skills/dotnet-10/` — Minimal APIs, arquitectura, persistencia, seguridad y pruebas para .NET 10 / C# 14
+- `skills/dotnet-10/` — Minimal APIs, arquitectura, persistencia, seguridad, pruebas, CLI, Windows Forms, migración desde .NET 8 y revisión de entregas para .NET 10 / C# 14
 - `skills/frontend/` — Next.js 15, React 19, Astro 7, Tailwind 4, TypeScript, Zod 4, Zustand 5
 - `skills/cloudflare/` — Workers, D1, R2 y seguridad de Cloudflare
 - `skills/apps/` — Capa nativa móvil (Ionic Angular, Capacitor)

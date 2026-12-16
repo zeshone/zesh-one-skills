@@ -9,7 +9,8 @@ description: >
 license: Apache-2.0
 metadata:
   author: Zesh-One
-  version: "2.1"
+  version: "2.2"
+  inspired-by: "https://github.com/dotnet/skills/tree/39efde2d4369230af3e5f430c8c65d79e5287ea9/plugins/dotnet-data/skills/optimizing-ef-core-queries"
 allowed-tools: Read Edit Write Bash Glob Grep
 ---
 
@@ -117,6 +118,15 @@ a JSONB column proves nothing about serialization, querying, or null handling in
 when multiple instances start concurrently, and couples schema change to process boot. Apply
 migrations as an explicit, ordered deployment step with a rollback path.
 
+### Rule 14 — Do: review every new or changed query with the EF query checklist; Don't: approve a query without tracing where it executes
+
+Apply [ef-query-review.md](references/ef-query-review.md): execution point, round trips, projection and
+tracking, bounded results with keyset pagination, index-compatible predicates, and the SQL Npgsql
+actually emits. Base index findings on migrations or a plan, not on one file.
+
+**Why**: an `IEnumerable` helper, a loop-hidden save or a `ToLower()` predicate looks harmless in
+the diff and only fails under production data volume.
+
 ## Constraints & Tradeoffs
 
 - **One transaction scope per unit of work.** Batch all operations of a unit of work into a
@@ -159,7 +169,8 @@ migrations as an explicit, ordered deployment step with a rollback path.
    common pitfalls.
 2. **If you are unsure about transaction scope**: re-read Rule 3 and `Constraints & Tradeoffs`.
 3. **If you are writing or reviewing migrations**: Rule 13 (no startup migration).
-4. **If neighboring layers are affected**: cross-link to `Resources` below.
+4. **If you are writing, tuning or reviewing queries**: read [ef-query-review.md](references/ef-query-review.md) (Rule 14).
+5. **If neighboring layers are affected**: cross-link to `Resources` below.
 
 ## Resources
 
@@ -172,13 +183,6 @@ migrations as an explicit, ordered deployment step with a rollback path.
 
 ## Changelog
 
-### v2.1 — 2026-07-10
-- Removed the multi-tenant PostgreSQL RLS runner rule, the separate-DbContexts isolation rule, the
-  RLS session-variable / `SET ROLE` / BYPASSRLS anti-patterns, and the
-  `HasQueryFilter`-for-tenant-isolation and anemic-because-the-database-is-the-invariant-enforcer
-  framing; renumbered the remaining rules; this collection no longer targets multi-tenant RLS.
-
-### v2.0 — 2026-07-10
-- Generalized for any .NET 10 project; removed project-specific mandates and decisions;
-  multi-tenant RLS/runner guidance made conditional and aligned with the architecture
-  selection framework.
+- v2.2 — 2026-12-16: Added Rule 14 and the Npgsql query review reference adapted from `dotnet/skills` (MIT).
+- v2.1 — 2026-07-10: Removed multi-tenant RLS rules; renumbered.
+- v2.0 — 2026-07-10: Generalized for any .NET 10 project.

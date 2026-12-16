@@ -4,6 +4,12 @@ All notable changes to this repository are documented in this file.
 
 ## Unreleased
 
+### Added
+- Added five first-party .NET 10 skills adapted from pinned upstream sources and sanitized to the rubric: `dotnet-migrate-8-to-10` (direct `net8.0` → `net10.0` upgrades with .NET 9 and .NET 10 breaking-change checklists, PostgreSQL-safe schema delivery, artifact verification and rollback), `dotnet-code-review` (evidence-based delivery review with blast-radius depth, owning-skill routing and severity-ranked findings), `dotnet-test-review` (read-only per-test decisions with an A–F rubric), `dotnet-cli` (System.CommandLine 2.x, optional Generic Host, packaging and published-artifact smoke tests) and `winforms-net10` (Designer-safe, responsive and accessible Windows Forms). Routed from `AGENTS.dotnet-10.md`; checked by `test:dotnet10-platform-instructions` and `test:dotnet10-review-instructions` (Node-only).
+
+### Changed
+- Enriched .NET 10 skills: `dotnet-conventions` (10.0.x SDK/package pinning, C# 14 `field` binding and span overload changes), `api-rest-minimal-apis` (per-version OpenAPI 3.1 documents and contract diff review), `performance` (unsafe-method retry opt-out and a resilience/cache consistency reference) and `data-access-persistence` (Npgsql EF Core query review reference). Checked by `test:dotnet10-enrichment-instructions` (Node-only).
+
 ## v2.10.0 — 2026-12-04
 
 Skill catalog entries below were available from `main` as each change merged; this release versions them together with the CLI binaries. The CLI behavior is unchanged since v2.9.0.

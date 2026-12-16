@@ -1,4 +1,4 @@
-# .NET 10 / C# 14 Agent Guide (API, CLI, worker)
+# .NET 10 / C# 14 Agent Guide (API, CLI, worker, Windows Forms)
 
 ## Scope
 Identify the application type, installed framework versions and existing architecture before routing. Use the `architecture` skill for structural choices in .NET 10 APIs, CLIs and workers. The other domain skills remain capability-specific: apply HTTP, persistence and authentication guidance only when that capability exists or is requested, not to create it. Preserve applicable existing controls and load the security baseline even for a local CLI.
@@ -19,6 +19,11 @@ When adopting this guide, include `skills/shared/security/` alongside `skills/do
 | Bug reproduction, diagnosis, regression investigation | [diagnosing-bugs](skills/shared/diagnosing-bugs/SKILL.md) |
 | Project structure, contextual architecture choice, CLI/worker applicability, layering, boundary/seam placement | `architecture` |
 | CLI commands, flags, help, exit codes, stdin/stdout/stderr, non-interactive use | [`cli-design`](skills/shared/cli-design/SKILL.md) |
+| .NET CLI implementation: System.CommandLine, optional Generic Host, `dotnet tool`, single-file/AOT, file-based apps | [`dotnet-cli`](skills/dotnet-10/dotnet-cli/SKILL.md) (with `cli-design`) |
+| Windows Forms: Designer files, UI thread, data binding, DPI, clipboard | [`winforms-net10`](skills/dotnet-10/winforms-net10/SKILL.md) |
+| Upgrading `net8.0` projects to `net10.0`: SDK/TFM, packages, .NET 9 and .NET 10 breaking changes, rollout and rollback | [`dotnet-migrate-8-to-10`](skills/dotnet-10/dotnet-migrate-8-to-10/SKILL.md) |
+| Reviewing a pull request, branch or developer delivery | [`dotnet-code-review`](skills/dotnet-10/dotnet-code-review/SKILL.md) |
+| Reviewing or grading the tests in a delivery | [`dotnet-test-review`](skills/dotnet-10/dotnet-test-review/SKILL.md) |
 | Minimal API endpoints, TypedResults, ProblemDetails, routing/versioning, OpenAPI/Scalar, middleware order | `api-rest-minimal-apis` |
 | EF Core, DbContext, migrations, raw SQL, `ISqlExecutor` ports | `data-access-persistence` |
 | Auth, JWT signing, password hashing, TOTP, CSRF, CORS, rate limiting, security headers, secrets, dependency/infra/CI security | [`security`](skills/dotnet-10/security/SKILL.md) (.NET 10) |

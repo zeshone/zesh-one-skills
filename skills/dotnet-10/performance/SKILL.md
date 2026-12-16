@@ -11,7 +11,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: Zesh-One
-  version: "2.1"
+  version: "2.2"
 allowed-tools: Read Edit Write Bash Glob Grep
 ---
 
@@ -78,11 +78,11 @@ circuit breaker, and per-attempt timeout in one call. Manual Polly stacking prod
 wiring. Override individual strategy parameters (e.g., `options.Retry.MaxRetryAttempts`) only when the default is
 demonstrably wrong for the integration.
 
-**Partial adoption for non-idempotent operations:** `AddStandardResilienceHandler()` is the default for typed
-HttpClients, but for non-idempotent operations (e.g., transactional email sends) enable timeout and circuit-breaker
-WITHOUT automatic retry unless idempotency is guaranteed — retries can duplicate side effects, such as delivering
-an activation or reset email twice. Apply resilience only where needed and where it does not compromise delivery
-semantics.
+**Partial adoption for non-idempotent operations:** the standard handler retries every HTTP method by default.
+For non-idempotent operations (e.g., transactional email sends) keep timeout and circuit-breaker but call
+`options.Retry.DisableForUnsafeHttpMethods()` (or `DisableFor(...)`) unless idempotency is guaranteed — retries can
+duplicate side effects, such as delivering an activation or reset email twice. See
+[resilience-and-caching.md](references/resilience-and-caching.md) for the proving test.
 
 ### Rule 9 — Do: `Channel.CreateBounded<T>(BoundedChannelFullMode.Wait)`; Don't: use unbounded channels by default
 
@@ -135,7 +135,8 @@ body MUST be wrapped in `try-catch` that logs via Serilog.
 
 - **Caching (measured need only)**: prefer BCL primitives first; add `IMemoryCache`, `HybridCache`, or a
   distributed cache only with a measured need and a documented design decision. Never cache session-validation
-  results when immediate revocation requires a live check.
+  results when immediate revocation requires a live check. Once a cache exists, apply the key-scope,
+  post-commit invalidation, tag and multi-node rules in [resilience-and-caching.md](references/resilience-and-caching.md).
 - **AOT/trimming posture (first-class)**: this skill set treats AOT/trimming compatibility as a first-class
   constraint. Any API relying on runtime reflection — `ApplyConfigurationsFromAssembly`, reflection-based mappers
   (AutoMapper/Mapster), open-generic reflection DI registration, convention-based discovery — is avoided because
@@ -183,7 +184,8 @@ body MUST be wrapped in `try-catch` that logs via Serilog.
 1. **First**: `Critical Patterns` — one rule per concern, each with a Why.
 2. **If design constraints are unclear**: `Constraints & Tradeoffs` for design constraints and tradeoffs.
 3. **If reviewing existing code**: `Anti-Patterns` as a fast checklist.
-4. **If adjacent layers are affected**: follow cross-links in `Resources`.
+4. **If adding retries or a cache**: read [resilience-and-caching.md](references/resilience-and-caching.md).
+5. **If adjacent layers are affected**: follow cross-links in `Resources`.
 
 ## Resources
 
@@ -197,11 +199,6 @@ body MUST be wrapped in `try-catch` that logs via Serilog.
 
 ## Changelog
 
-### v2.1 — 2026-07-10
-- Removed the multi-tenant RLS transaction/tenant-context-seam framing from the transaction-scope rules, the
-  tenant-scoped cache-key requirement, and the `SET ROLE` interceptor example; the general transaction-scope and
-  connection-pool guidance is retained; this collection no longer targets multi-tenant RLS.
-
-### v2.0 — 2026-07-10
-- Generalized for any .NET 10 project; removed project-specific mandates and decisions; multi-tenant runner/RLS
-  guidance made conditional and the caching prohibition replaced with dependency-minimalism guardrails.
+- v2.2 — 2026-12-16: Unsafe-method retry opt-out and the resilience/cache consistency reference.
+- v2.1 — 2026-07-10: Removed multi-tenant RLS framing; kept transaction-scope and pool guidance.
+- v2.0 — 2026-07-10: Generalized for any .NET 10 project.
