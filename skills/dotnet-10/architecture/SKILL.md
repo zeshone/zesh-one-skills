@@ -11,7 +11,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: Zesh-One
-  version: "2.2"
+  version: "2.3"
 allowed-tools: Read Edit Write Bash Glob Grep
 ---
 
@@ -118,7 +118,7 @@ Use the shared selector's context and cost criteria, not entity counts, future g
 ### HTTP responses (HTTP APIs only)
 
 **Do**: use `TypedResults` (not `Results`) for all endpoint return values. Declare explicit return type unions (`Results<Ok<T>, NotFound>`) so all reachable HTTP status codes appear in the OpenAPI schema.
-**Do**: return RFC 7807 `ProblemDetails` for all HTTP errors including middleware short-circuit responses. Use `TypedResults.Problem()` / `TypedResults.ValidationProblem()`.
+**Do**: return RFC 9457 `ProblemDetails` for all HTTP errors including middleware short-circuit responses. Use `TypedResults.Problem()` / `TypedResults.ValidationProblem()`.
 
 ### API versioning and OpenAPI tooling (HTTP APIs only)
 
@@ -204,6 +204,9 @@ Prefer BCL primitives first. Add caching (`IMemoryCache`, `HybridCache`, distrib
 - Async I/O, query projections, N+1 prevention: [`../performance/SKILL.md`](../performance/SKILL.md)
 
 ## Changelog
+
+### v2.3 — 2026-12-16
+- Cited RFC 9457, which obsoletes RFC 7807, for ProblemDetails.
 
 ### v2.2 — 2026-10-22
 - Added contextual user-approved selection and CLI/worker applicability; removed automatic second-context promotion.

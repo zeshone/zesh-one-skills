@@ -20,7 +20,9 @@ const skills = ['data', 'conventions', 'api', 'performance'];
 
 test('enriched skills stay sanitized, versioned and within the length ceiling', () => {
   for (const key of skills) {
-    includes(text[key], ['version: "2.2"', '## Changelog', '- v2.2 — 2026-12-16:']);
+    // Later enrichments may bump the version; the v2.2 enrichment entry must remain recorded.
+    assert.match(text[key], /version: "2\.([2-9]|\d{2,})"/, `${files[key]}: version below 2.2`);
+    includes(text[key], ['## Changelog', '- v2.2 — 2026-12-16:']);
     const lines = text[key].split(/\r?\n/).length;
     assert.ok(lines <= 220, `${files[key]}: ${lines} lines over 220`);
     assert.ok(!text[key].includes('TODO') && !text[key].includes('[DEFICIENCY FIX]'), files[key]);

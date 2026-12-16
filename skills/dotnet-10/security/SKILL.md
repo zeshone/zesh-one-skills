@@ -9,7 +9,8 @@ description: >
 license: Apache-2.0
 metadata:
   author: Zesh-One
-  version: "2.2"
+  version: "2.3"
+  inspired-by: "https://github.com/duendesoftware/duende-skills/tree/ffd906b476ec1580dfbf1e73018ef942c6cf9d9f/skills/aspnetcore-authorization"
 allowed-tools: Read Edit Write Bash Glob Grep
 ---
 
@@ -106,7 +107,7 @@ Types with `PasswordHash`, `TotpSecret`, `SessionId`, `KeyMaterial`, `BackupCode
 
 ### Rule 17 — ProblemDetails for all error responses; no exception detail in production
 
-Rate-limit rejections, auth failures, authorization failures, validation failures, and unhandled errors all use RFC 7807 ProblemDetails. Exception messages, stack traces, type names, and internal diagnostics must not appear in production responses. Serilog captures the full detail server-side.
+Rate-limit rejections, auth failures, authorization failures, validation failures, and unhandled errors all use RFC 9457 ProblemDetails. Exception messages, stack traces, type names, and internal diagnostics must not appear in production responses. Serilog captures the full detail server-side.
 
 ### Rule 18 — Security-critical data-access tests run against real Postgres; InMemory is prohibited for them
 
@@ -127,7 +128,7 @@ Declare policies using `AddAuthorizationBuilder()` with requirement-based polici
 - `AdminOnly` — requires the admin role claim **and** enforces the session/revocation policy from Rule 4.
 - `ReportsReader` — requires a role claim **and** a requirement scoping access to the caller's authorized data.
 
-Apply policies via `RequireAuthorization` on endpoint groups or individual endpoints in `Program.cs`. Role claims alone do not establish resource scope or revocation guarantees. Enforce resource/action requirements where applicable, and enforce session validity according to Rule 4: check `sid` against the session store on every request when immediate revocation is required; otherwise honor the explicitly documented, bounded revocation-delay window. Do not add a second store lookup when the authentication pipeline already enforces that same guarantee.
+Apply policies via `RequireAuthorization` on endpoint groups or individual endpoints in `Program.cs`. Role claims alone do not establish resource scope or revocation guarantees. Enforce resource/action requirements where applicable, and enforce session validity according to Rule 4: check `sid` against the session store on every request when immediate revocation is required; otherwise honor the explicitly documented, bounded revocation-delay window. Do not add a second store lookup when the authentication pipeline already enforces that same guarantee. Roles belong inside named policies (`RequireRole`); scattered `IsInRole` calls and `[Authorize(Roles = ...)]` in handlers are prohibited (BFLA, OWASP API5:2023).
 
 ```csharp
 // Illustrative example for immediate revocation when not already enforced upstream.
@@ -138,6 +139,18 @@ builder.Services.AddAuthorizationBuilder()
 ```
 
 **Why**: A valid role claim in a revoked session still satisfies a role-only check. The effective session control must satisfy the selected revocation guarantee, and resource-scoping requirements must still be enforced. A documented bounded cache is not a violation of an immediate-revocation requirement that the project never adopted.
+
+### Rule 22 — Default-deny: Do: set a `FallbackPolicy` and an explicit anonymous allowlist; Don't: rely on remembering `RequireAuthorization()`
+
+`AddAuthorizationBuilder().SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build())` protects every endpoint that carries no authorization metadata. Anonymous endpoints opt out only with `AllowAnonymous()` and appear in a reviewed allowlist; a test over `EndpointDataSource` fails on any other anonymous endpoint (see [authorization.md](references/authorization.md)).
+
+**Why**: a forgotten attribute then fails closed (401) instead of publishing the endpoint.
+
+### Rule 23 — Object-level access: Do: owner-scope every id-taking query or call `IAuthorizationService.AuthorizeAsync(user, resource, requirement)`; Don't: trust a route id (BOLA/IDOR)
+
+Load the resource, authorize it (`AuthorizationHandler<TRequirement, TResource>`), then act. Prefer `Where(x => x.Id == id && x.OwnerId == userId)`. Return 404 for both "missing" and "not yours" (or 403 for both on non-secret data); never mix them on one endpoint. Add a cross-user Testcontainers test per id-taking endpoint (user A cannot read, update or delete user B's object).
+
+**Why**: OWASP API1:2023 (BOLA) is the most common API flaw; role and fallback policies do not protect a row.
 
 ## Constraints & Tradeoffs
 
@@ -161,6 +174,7 @@ builder.Services.AddAuthorizationBuilder()
 - `ClockSkew = TimeSpan.Zero` in production JWT validation.
 - Scalar UI or raw OpenAPI endpoint served in production.
 - Exception messages or stack traces in ProblemDetails production responses.
+- Endpoints that rely on remembered `RequireAuthorization()` with no `FallbackPolicy`; fetching an object by route id alone; mixing 403 and 404 for one resource.
 - Treating role claims as proof of resource access or session validity; omitting the session control required by Rule 4 or accepting an undocumented revocation-delay window.
 
 ## Progressive Disclosure
@@ -169,7 +183,8 @@ builder.Services.AddAuthorizationBuilder()
 2. **On architecture questions**: `Constraints & Tradeoffs` — Postgres error mapping and security logging.
 3. **On code review**: `Anti-Patterns` as a checklist.
 4. **On neighboring layers**: see `Resources` below; do not duplicate their rules.
-5. **On authorized fixes and closure**: follow the baseline's regression-test and evidence/output contract. Distinguish checked scope, pending hypotheses, areas not reviewed, and justified deeper-audit needs; never claim blanket security.
+5. **On endpoints, object ids or roles**: Rules 21-23 and [authorization.md](references/authorization.md) (allowlist test, resource handler, cross-user test).
+6. **On authorized fixes and closure**: follow the baseline's regression-test and evidence/output contract. Distinguish checked scope, pending hypotheses, areas not reviewed, and justified deeper-audit needs; never claim blanket security.
 
 ## Resources
 
@@ -184,6 +199,9 @@ builder.Services.AddAuthorizationBuilder()
 - Result discriminated union, Postgres error mapping, Options class shape: [`../design-patterns/SKILL.md`](../design-patterns/SKILL.md)
 
 ## Changelog
+
+### v2.3 — 2026-12-16
+- Added Rules 22-23 (fallback policy with anonymous allowlist, object-level access/BOLA) and `references/authorization.md`, adapted from `duende-skills` (MIT); Rule 17 now cites RFC 9457.
 
 ### v2.2
 - Added shared everyday guardrails and change-triggered references while preserving the existing .NET 10 controls and exceptions.

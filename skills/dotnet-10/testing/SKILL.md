@@ -11,7 +11,8 @@ description: >
 license: Apache-2.0
 metadata:
   author: Zesh-One
-  version: "2.3"
+  version: "2.4"
+  inspired-by: "https://github.com/codewithmukesh/dotnet-agent-kit/tree/8a45240877e59bba6420a6d03992f5893d52ccfd/skills/testing"
 allowed-tools: Read Edit Write Bash Glob Grep
 ---
 
@@ -37,6 +38,8 @@ Identify the application type and actual external seams before selecting tiers o
 For file I/O or another non-database adapter, use isolated fixtures matching that adapter, not a database surrogate. Keep existing security/input/secret protections active. Choose only the packages for these applicable tiers; do not install Mvc.Testing, Testcontainers or Docker for a file-only CLI.
 
 ### Rule 1 — Do: xUnit 2.9.x with native `Assert` only; Don't: add FluentAssertions or Moq
+
+Unit tests always use native `Assert`; the only exception is Rule 15 (Verify for characterization/contract snapshots).
 
 **Why**: FluentAssertions v8+ carries the proprietary Xceed Community License — verify license compatibility before adding it to any codebase. v7 (last Apache 2.0 release) is unmaintained and creates a silent upgrade trap. Moq 4.20.x contained a SponsorLink telemetry/supply-chain incident and is banned regardless of version. The three-tier strategy makes a mocking library architecturally redundant. If mock-generation ever becomes genuinely necessary, prefer NSubstitute (MIT); never Moq. Teams that accept the license-ceiling burden may pin FluentAssertions v7 as a documented exception, but do not use `.Should()` syntax alongside native `Assert` — it creates assertion-style inconsistency and introduces a dependency that must be managed for license compliance.
 
@@ -106,6 +109,24 @@ Exercise the exact limit and adjacent values for applicable valid and rejected i
 
 For APIs supporting cancellation, verify token forwarding and the documented cancellation outcome using a pre-cancelled token or controlled completion, with no sleeps. When rejection occurs before commitment, assert no prohibited effects; do not require rollback of work already committed or add cancellation support just to satisfy a test. Keep native assertions, hand-rolled spies and the existing tier for the seam actually exercised.
 
+### Rule 14 — Do: pin current behavior with characterization tests before any refactor or retarget; Don't: fix suspected bugs in the same change
+
+Approve today's output even if it looks wrong, log suspected bugs separately, refactor with the snapshots unchanged, and treat any snapshot change as a behavior change that needs explicit approval. Workflow and Verify setup: [`references/characterization-snapshots.md`](references/characterization-snapshots.md).
+
+**Why**: contracts with consumers must stay byte-identical unless a change is explicitly approved; a snapshot diff is the only evidence that a refactor was behavior-neutral.
+
+### Rule 15 — Do: use Verify (xUnit) only for characterization/contract snapshots; Don't: replace native `Assert` in unit tests
+
+Commit `*.verified.*`, ignore `*.received.*`, disable the diff tool in non-interactive runs (`DiffEngine_Disabled=true`). Adding Verify needs explicit user approval (package, pinned version, maintenance-fee license check; see the reference).
+
+**Why**: snapshots excel at large outputs but hide intent in small logic; unit tests keep readable `Assert` failures and the no-FluentAssertions rule (Rule 1).
+
+### Rule 16 — Do: snapshot status code, contract headers and the RAW response body string through `WebApplicationFactory<Program>` with the Testcontainers fixture; Don't: snapshot a re-serialized object or scrub more than documented volatile values
+
+Use the narrowest scrubber per volatile value (timestamps, generated ids, trace ids) and list every scrubber in the test. These snapshots are the consumer contract tests that complement the OpenAPI diff in [`../api-rest-minimal-apis/references/contract-diff.md`](../api-rest-minimal-apis/references/contract-diff.md).
+
+**Why**: re-serialization hides property order, casing, null and number-formatting changes that break byte-identical contracts.
+
 ## Constraints & Tradeoffs
 
 - Core test `.csproj` packages: `xunit 2.9.x`, `xunit.runner.visualstudio 3.x` (use current 3.x), `Microsoft.NET.Test.Sdk 17.x`. Add `Microsoft.AspNetCore.Mvc.Testing 10.0.x` for HTTP tests only; `Testcontainers.PostgreSql 4.4.x` (or the production-engine module) and `Xunit.SkippableFact` for the real-database tier only; `Microsoft.Extensions.TimeProvider.Testing 10.x` for clock-dependent tests; `coverlet.collector` when collecting coverage. Add `Microsoft.EntityFrameworkCore.InMemory` only if the narrow WAF-tier DI-wiring exception (Rule 2) genuinely requires it — adding the package reference creates drift risk even with limited intent.
@@ -127,6 +148,7 @@ For APIs supporting cancellation, verify token forwarding and the documented can
 - Asserting on `Failure` reason strings where the no-reason invariant is an intentional anti-enumeration measure (auth flows).
 - Enforcing line-coverage targets on a behavior-free persistence-POCO domain layer — it produces coverage noise, not confidence.
 - Hard-coding connection strings or database credentials.
+- Approving a snapshot to "make the test pass", or bulk-accepting `*.received.*` files without reviewing the diff.
 - Nesting calls into a transaction seam that forbids nested transactions inside a test already running in that seam's context.
 
 ## Progressive Disclosure
@@ -135,7 +157,8 @@ For APIs supporting cancellation, verify token forwarding and the documented can
 2. **On package or library decisions**: check `Constraints & Tradeoffs` for the recommended baseline versions.
 3. **On real-database fixture setup**: R8 (fixture lifecycle and parallelism) and R9 (Docker/CI) together cover the container setup contract.
 4. **On coverage questions**: the coverage rule is in `Constraints & Tradeoffs` — lead with integration weight, not a blanket line-coverage target. Apply R12 to changed-rule boundaries/effects, R7 to clock cutoffs and R13 only to supported cancellation.
-5. **If neighboring domains are touched**: follow `Resources`.
+5. **Before refactoring or retargeting existing behavior**: R14-R16 and [`references/characterization-snapshots.md`](references/characterization-snapshots.md) (workflow, Verify setup, HTTP snapshot recipe, scrubbers).
+6. **If neighboring domains are touched**: follow `Resources`.
 
 ## Resources
 
@@ -146,18 +169,14 @@ For APIs supporting cancellation, verify token forwarding and the documented can
 - Result discriminated-union assertion conventions: [`../design-patterns/SKILL.md`](../design-patterns/SKILL.md)
 - Endpoint contracts, TypedResults, ProblemDetails (WAF-tier assertions): [`../api-rest-minimal-apis/SKILL.md`](../api-rest-minimal-apis/SKILL.md)
 - Optional pure-rule xUnit specimen: [isolated trial](../../../tools/fixtures/dotnet-testing/README.md); read its prerequisite approval and evidence limits before execution. This is not a WAF/real-database substitute.
+- Characterization and snapshot workflow: [`references/characterization-snapshots.md`](references/characterization-snapshots.md)
+- Verify (snapshot tool): <https://github.com/VerifyTests/Verify>; diff tool control: <https://github.com/VerifyTests/DiffEngine>
+- Adapted from: [codewithmukesh/dotnet-agent-kit testing](https://github.com/codewithmukesh/dotnet-agent-kit/tree/8a45240877e59bba6420a6d03992f5893d52ccfd/skills/testing) (MIT)
 
 ## Changelog
 
-### v2.3 — Phase 2C
-- Added exact/adjacent boundaries, rejected-operation effects and deterministic cutoff/cancellation scenarios while retaining .NET 10 assertions, tier applicability and infrastructure/security obligations.
-
-### v2.2 — 2026-10-22
-- Scoped test tiers/packages to existing CLI, HTTP and database capabilities; added file-I/O fixtures and direct clock injection without a web host.
-- Preserved real-engine requirements, WAF coverage, transaction-seam rules and CI failure behavior for applicable tiers.
-
-### v2.1 — 2026-07-10
-- Removed the multi-tenant RLS isolation-testing references from the real-database, seam-mocking, three-tier, coverage, and applicability rules; the general RealPg/Testcontainers-over-InMemory and no-seam-mocking guidance is retained; this collection no longer targets multi-tenant RLS.
-
-### v2.0 — 2026-07-10
-- Generalized for any .NET 10 project; removed project-specific mandates and decisions; multi-tenant/RLS testing guidance made conditional and the fixture migration-order rule removed, in alignment with the architecture selection framework.
+- v2.4 — 2026-12-16: Characterization workflow, Verify snapshot scope and byte-identical HTTP contract snapshots (R14-R16, new reference).
+- v2.3 — Phase 2C: Added exact/adjacent boundaries, rejected-operation effects and deterministic cutoff/cancellation scenarios while retaining .NET 10 assertions, tier applicability and infrastructure/security obligations.
+- v2.2 — 2026-10-22: Scoped test tiers/packages to existing CLI, HTTP and database capabilities; added file-I/O fixtures and direct clock injection without a web host.
+- v2.1 — 2026-07-10: Removed the multi-tenant RLS isolation-testing references from the real-database, seam-mocking, three-tier, coverage, and applicability rules; the general RealPg/Testcontainers-over-InMemory and no-seam-mocking guidance is retained; this collection no longer targets multi-tenant RLS.
+- v2.0 — 2026-07-10: Generalized for any .NET 10 project; removed project-specific mandates and decisions; multi-tenant/RLS testing guidance made conditional and the fixture migration-order rule removed, in alignment with the architecture selection framework.

@@ -9,8 +9,8 @@ description: >
 license: Apache-2.0
 metadata:
   author: Zesh-One
-  version: "2.2"
-  inspired-by: "https://github.com/dotnet/skills/tree/39efde2d4369230af3e5f430c8c65d79e5287ea9/plugins/dotnet-data/skills/optimizing-ef-core-queries"
+  version: "2.3"
+  inspired-by: "https://github.com/dotnet/skills/tree/39efde2d4369230af3e5f430c8c65d79e5287ea9/plugins/dotnet-data/skills/optimizing-ef-core-queries, https://github.com/codewithmukesh/dotnet-agent-kit/blob/8a45240877e59bba6420a6d03992f5893d52ccfd/skills/modular-slices/references/outbox.md"
 allowed-tools: Read Edit Write Bash Glob Grep
 ---
 
@@ -170,7 +170,8 @@ the diff and only fails under production data volume.
 2. **If you are unsure about transaction scope**: re-read Rule 3 and `Constraints & Tradeoffs`.
 3. **If you are writing or reviewing migrations**: Rule 13 (no startup migration).
 4. **If you are writing, tuning or reviewing queries**: read [ef-query-review.md](references/ef-query-review.md) (Rule 14).
-5. **If neighboring layers are affected**: cross-link to `Resources` below.
+5. **If a state change must also notify another system (transactional outbox, relay, idempotent consumers)**: read [outbox.md](references/outbox.md).
+6. **If neighboring layers are affected**: cross-link to `Resources` below.
 
 ## Resources
 
@@ -183,6 +184,7 @@ the diff and only fails under production data volume.
 
 ## Changelog
 
+- v2.3 — 2026-12-16: Added the transactional outbox reference (`references/outbox.md`) adapted from `dotnet-agent-kit` (MIT).
 - v2.2 — 2026-12-16: Added Rule 14 and the Npgsql query review reference adapted from `dotnet/skills` (MIT).
 - v2.1 — 2026-07-10: Removed multi-tenant RLS rules; renumbered.
 - v2.0 — 2026-07-10: Generalized for any .NET 10 project.

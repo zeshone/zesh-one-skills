@@ -10,7 +10,8 @@ description: >
 license: Apache-2.0
 metadata:
   author: Zesh-One
-  version: "2.1"
+  version: "2.2"
+  inspired-by: "https://github.com/codewithmukesh/dotnet-agent-kit/tree/8a45240877e59bba6420a6d03992f5893d52ccfd/skills/opentelemetry, https://github.com/envoydev/alfred-code/tree/9a8faf69f2f42d81e49e104373b583d2f658e8b9/stack/skills/dotnet-hosted-services"
 allowed-tools: Read Edit Write Bash Glob Grep
 ---
 
@@ -67,6 +68,8 @@ Configure log levels via `LoggerConfiguration`, not `appsettings.json`'s `Loggin
 
 **Why**: Serilog is the logging backbone of this stack. OpenTelemetry (traces/metrics) is the standard .NET observability option and is the recommended choice when distributed tracing or metrics are needed — adopt it as a deliberate decision, keep the instrumentation AOT/trimming-safe, and document the telemetry posture either way (what is collected, what is deliberately excluded) in the architecture notes.
 
+Once tracing is adopted the recipe is concrete: `AddOpenTelemetry().WithTracing(t => t.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation().AddSource("<Component>").AddOtlpExporter())`, one `ActivitySource` per component (registered with `AddSource`, otherwise spans are silently dropped), the OTLP endpoint and service name from settings or `OTEL_*` variables, and the sampling choice recorded in the architecture notes. Packages need explicit user approval and pinned versions. Detail: [references/tracing-and-background-work.md](references/tracing-and-background-work.md).
+
 ### Rule 10 — Do: separate `/health/live` (tag `"live"`) and `/health/ready` (tag `"ready"`); Don't: mix liveness and readiness in one endpoint
 
 **Why**: liveness is a self-check; readiness must verify every registered `DbContext` and each critical external dependency the project actually has — add Redis, queue, or external URL checks only when those dependencies exist. Detailed JSON health responses (check names, durations) must be gated behind an admin-level authorization policy; unauthenticated routes return the status string only.
@@ -99,7 +102,7 @@ Use `IValidateOptions<T>` (registered as singleton) for cross-property or enviro
 
 ### Rule 17 — Do: propagate `stoppingToken` through every `await` inside `ExecuteAsync`; Don't: ignore or swallow cancellation
 
-**Why**: loops that do not pass `CancellationToken` prevent clean shutdown. Handle `OperationCanceledException` by logging at Debug/Information level and returning — never swallow it.
+**Why**: loops that do not pass `CancellationToken` prevent clean shutdown. Handle `OperationCanceledException` by logging at Debug/Information level and returning — never swallow it. `HostOptions.ShutdownTimeout` (default 30 seconds) is the budget for stopping every hosted service together; drain policy and IIS limits are in the reference.
 
 ### Rule 18 — Do: log unhandled exceptions at Error level and continue the loop; Don't: let exceptions crash the service or swallow them silently
 
@@ -117,7 +120,7 @@ Customize via the callback overload only when the defaults are demonstrably insu
 
 ### Rule 21 — Do: `Channel<T>` (bounded, `FullMode.Wait`) for in-process producer/consumer flows; register as singleton
 
-**Why**: producers (endpoint handlers) write to `ChannelWriter<T>`; consumers (BackgroundService) read via `ReadAllAsync(stoppingToken)`. Catch per-item exceptions inside the consumer loop and log at Error level before continuing.
+**Why**: producers (endpoint handlers) write to `ChannelWriter<T>`; consumers (BackgroundService) read via `ReadAllAsync(stoppingToken)`. Catch per-item exceptions inside the consumer loop and log at Error level before continuing. On shutdown call `Writer.Complete()`/`TryComplete()` from `StopAsync` so the consumer drains queued items within `ShutdownTimeout`; items still queued when the host stops are lost, so work that must survive a restart goes through the outbox, not the channel alone: [../data-access-persistence/references/outbox.md](../data-access-persistence/references/outbox.md).
 
 ### Rule 22 — Do: `TimeProvider` singleton for all time-dependent operations; Don't: call `DateTime.UtcNow` directly
 
@@ -126,6 +129,10 @@ Customize via the callback overload only when the defaults are demonstrably insu
 ### Rule 23 — Do: Scalar UI in non-production only; emit `docs/openapi.json` at build time via `Microsoft.Extensions.ApiDescription.Server`; Don't: use Swashbuckle or NSwag
 
 **Why**: Scalar is the recommended OpenAPI UI (replacing Swashbuckle/NSwag). The committed `docs/openapi.json` is the artifact for external consumers; CI must fail if the committed document diverges from the generated one.
+
+### Rule 24 — Do: keep W3C `traceparent` as the only trace identity and carry it into background work; Don't: replace it with `X-Correlation-ID` or mint a second id
+
+**Why**: .NET 5+ defaults to W3C Trace Context; ASP.NET Core reads `traceparent` and `HttpClient` writes it automatically. Legacy `X-Correlation-ID` may be accepted and echoed for existing clients, but is logged as a property next to `TraceId` (or carried as Baggage) and must never replace trace context. Serilog 3.1+ stamps `TraceId`/`SpanId` from `Activity.Current` on every event (`@tr`/`@sp` in CLEF). Scoped log properties and `Activity.Current` do not cross a `Channel<T>`: put `Activity.Current?.Context` into the queued item and start the consumer activity with it as parent or as an `ActivityLink`.
 
 ## Constraints & Tradeoffs
 
@@ -156,7 +163,8 @@ Customize via the callback overload only when the defaults are demonstrably insu
 1. **First**: `Critical Patterns` — operational rules, scan top to bottom for the relevant rule numbers.
 2. **Architecture doubts**: `Constraints & Tradeoffs` — confirms deliberate constraints and tradeoffs.
 3. **Code review**: `Anti-Patterns` — fast checklist for reviewers.
-4. **Neighboring layers**: `Resources` below.
+4. **Tracing, correlation ids, channel drain, shutdown timeouts (Rules 9, 17, 21, 24)**: [references/tracing-and-background-work.md](references/tracing-and-background-work.md).
+5. **Neighboring layers**: `Resources` below.
 
 ## Resources
 
@@ -166,8 +174,14 @@ Customize via the callback overload only when the defaults are demonstrably insu
 - Scoped DbContext lifecycle in background services: [../data-access-persistence/SKILL.md](../data-access-persistence/SKILL.md)
 - Architecture selection (vertical-slice monolith vs modular monolith), infrastructure-dependency decisions: [../architecture/SKILL.md](../architecture/SKILL.md)
 - FakeTimeProvider, Testcontainers-backed database tests, BackgroundService test patterns: [../testing/SKILL.md](../testing/SKILL.md)
+- Outbox for work that must survive a restart: [../data-access-persistence/references/outbox.md](../data-access-persistence/references/outbox.md)
+- Official: [Distributed tracing concepts](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/distributed-tracing-concepts), [W3C Trace Context](https://www.w3.org/TR/trace-context/), [OpenTelemetry .NET](https://opentelemetry.io/docs/languages/dotnet/traces/getting-started-aspnetcore/), [Generic Host shutdown](https://learn.microsoft.com/en-us/dotnet/core/extensions/generic-host), [HostOptions.cs](https://github.com/dotnet/runtime/blob/v10.0.0/src/libraries/Microsoft.Extensions.Hosting/src/HostOptions.cs), [CLEF](https://github.com/serilog/serilog-formatting-compact), [IIS processModel](https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/applicationpools/add/processmodel)
+- Adapted from: [codewithmukesh/dotnet-agent-kit](https://github.com/codewithmukesh/dotnet-agent-kit/tree/8a45240877e59bba6420a6d03992f5893d52ccfd/skills/opentelemetry) (MIT)
+- Adapted from: [envoydev/alfred-code](https://github.com/envoydev/alfred-code/tree/9a8faf69f2f42d81e49e104373b583d2f658e8b9/stack/skills/dotnet-hosted-services) (MIT)
 
 ## Changelog
+
+- v2.2 — 2026-12-16: Concrete OpenTelemetry tracing recipe, W3C `traceparent`/correlation-id rule (Rule 24), channel drain and `ShutdownTimeout` guidance, IIS shutdown limits, and the tracing/shutdown reference.
 
 ### v2.1 — 2026-07-10
 - Removed the multi-tenant tenant-isolation-seam background-service rule and the tenant-scoped cache-key requirement; renumbered the remaining rules; this collection no longer targets multi-tenant RLS.

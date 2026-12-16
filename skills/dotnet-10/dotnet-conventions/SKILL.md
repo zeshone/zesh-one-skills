@@ -12,7 +12,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: Zesh-One
-  version: "2.2"
+  version: "2.3"
 allowed-tools: Read Edit Write Bash Glob Grep
 ---
 
@@ -87,7 +87,7 @@ allowed-tools: Read Edit Write Bash Glob Grep
 
 ### Error Responses
 
-**Do**: use `ProblemDetails` (RFC 7807) for all HTTP error responses — minimum fields incl. `traceId` defined in the api-rest-minimal-apis skill. Centralize database-error-to-ProblemDetails translation in a single exception-mapper component (e.g., a `PostgresExceptionMapper` when the project uses PostgreSQL) — see the design-patterns skill.  
+**Do**: use `ProblemDetails` (RFC 9457) for all HTTP error responses — minimum fields incl. `traceId` defined in the api-rest-minimal-apis skill. Centralize database-error-to-ProblemDetails translation in a single exception-mapper component (e.g., a `PostgresExceptionMapper` when the project uses PostgreSQL) — see the design-patterns skill.  
 **Don't**: scatter ad-hoc error-to-response translation outside the mapper.
 
 ### Validation
@@ -201,6 +201,7 @@ Exception: `DataAnnotations` + `ValidateDataAnnotations()` remain acceptable ONL
 
 ## Changelog
 
+- v2.3 — 2026-12-16: Cited RFC 9457, which obsoletes RFC 7807, for ProblemDetails.
 - v2.2 — 2026-12-16: Added 10.0.x SDK/package pinning and the C# 14 `field` binding and span overload-resolution rules.
 - v2.1 — 2026-07-10: Removed tenant-scoping references and the Mapster carve-out.
 - v2.0 — 2026-07-10: Generalized for any .NET 10 project.

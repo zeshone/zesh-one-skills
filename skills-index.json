@@ -524,10 +524,10 @@
     {
       "id": "dotnet-10/api-rest-minimal-apis",
       "name": "api-rest-minimal-apis",
-      "description": "REST API design and Minimal API surface rules for .NET 10 / C# 14 REST APIs, covering TypedResults, Results<T1,T2> unions, ProblemDetails (RFC 7807), URL/versioning conventions, built-in OpenAPI with Scalar, middleware ordering, and endpoint organization. Trigger: adding or modifying endpoints in Program.cs, a MapGroup extension, or endpoint extension classes; creating DTO records; configuring middleware pipeline ordering; working on OpenAPI/Scalar; mapping entities to DTOs in handlers; or designing URL structure and versioning segments.",
-      "descriptionEs": "Reglas de diseño REST y superficie Minimal API para APIs de .NET 10 / C# 14: TypedResults, uniones Results<T1,T2>, ProblemDetails (RFC 7807), convenciones de URL/versionado, OpenAPI integrado con Scalar, orden del middleware y organización de endpoints. Se aplica al añadir o modificar endpoints en Program.cs, extensiones MapGroup o clases de extensión de endpoints; crear records DTO; ordenar el pipeline de middleware; trabajar con OpenAPI/Scalar; mapear entidades a DTOs en handlers; o diseñar URLs y segmentos de versionado.",
+      "description": "REST API design and Minimal API surface rules for .NET 10 / C# 14 REST APIs, covering TypedResults, Results<T1,T2> unions, ProblemDetails (RFC 9457), URL/versioning conventions, built-in OpenAPI with Scalar, middleware ordering, and endpoint organization. Trigger: adding or modifying endpoints in Program.cs, a MapGroup extension, or endpoint extension classes; creating DTO records; configuring middleware pipeline ordering; working on OpenAPI/Scalar; mapping entities to DTOs in handlers; or designing URL structure and versioning segments.",
+      "descriptionEs": "Reglas de diseño REST y superficie Minimal API para APIs de .NET 10 / C# 14: TypedResults, uniones Results<T1,T2>, ProblemDetails (RFC 9457), convenciones de URL/versionado, OpenAPI integrado con Scalar, orden del middleware y organización de endpoints. Se aplica al añadir o modificar endpoints en Program.cs, extensiones MapGroup o clases de extensión de endpoints; crear records DTO; ordenar el pipeline de middleware; trabajar con OpenAPI/Scalar; mapear entidades a DTOs en handlers; o diseñar URLs y segmentos de versionado.",
       "path": "skills/dotnet-10/api-rest-minimal-apis",
-      "version": "2.2",
+      "version": "2.3",
       "scopes": [
         "backend"
       ],
@@ -538,12 +538,20 @@
         "dotnet-10"
       ],
       "triggers": [
-        "REST API design and Minimal API surface rules for .NET 10 / C# 14 REST APIs, covering TypedResults, Results<T1,T2> unions, ProblemDetails (RFC 7807), URL/versioning conventions, built-in OpenAPI with Scalar, middleware ordering, and endpoint organization. Trigger: adding or modifying endpoints in Program.cs, a MapGroup extension, or endpoint extension classes; creating DTO records; configuring middleware pipeline ordering; working on OpenAPI/Scalar; mapping entities to DTOs in handlers; or designing URL structure and versioning segments."
+        "REST API design and Minimal API surface rules for .NET 10 / C# 14 REST APIs, covering TypedResults, Results<T1,T2> unions, ProblemDetails (RFC 9457), URL/versioning conventions, built-in OpenAPI with Scalar, middleware ordering, and endpoint organization. Trigger: adding or modifying endpoints in Program.cs, a MapGroup extension, or endpoint extension classes; creating DTO records; configuring middleware pipeline ordering; working on OpenAPI/Scalar; mapping entities to DTOs in handlers; or designing URL structure and versioning segments."
       ],
       "files": [
         {
           "path": "skills/dotnet-10/api-rest-minimal-apis/SKILL.md",
-          "sha256": "62a0f73721256c37bf3388b7e26b7747bf494e9e84064baac540fa12ce4f455b"
+          "sha256": "5bf2ad48835460e22f8a4b6e4393515159dc1dad8217eb8aa2d1ca9c59b17218"
+        },
+        {
+          "path": "skills/dotnet-10/api-rest-minimal-apis/references/contract-diff.md",
+          "sha256": "9487d9ab6dd38e714058c77789c4dca14cda694434a44244a83f5c019cdceeea"
+        },
+        {
+          "path": "skills/dotnet-10/api-rest-minimal-apis/references/error-contract.md",
+          "sha256": "6725abda97df99c9336baead4b976217ab575df4431a9f826b63e696075d7f72"
         }
       ]
     },
@@ -553,7 +561,7 @@
       "description": "Contextual architecture selection for .NET 10 APIs, CLIs and workers: user-approved structure, proportional boundaries, Vertical Slice, Clean/Hexagonal separation and modular monoliths, plus domain-model richness, data-access seams and orchestration. Trigger: starting a new project, CLI, worker or module; adding a layer, project, or assembly; where does logic go; should I use a repository, IUnitOfWork, MediatR, or aggregate root; Clean Architecture; Hexagonal Architecture; Vertical Slice; modular monolith structure; DbContext transaction; Application layer; Program.cs organization; endpoint organization.",
       "descriptionEs": "Selección contextual de arquitectura para APIs, CLIs y workers de .NET 10: estructura aprobada por el usuario, límites proporcionales, Vertical Slice, separación Clean/Hexagonal y monolitos modulares, riqueza del modelo de dominio, puntos de separación del acceso a datos y orquestación. Se aplica al iniciar proyectos, CLIs, workers o módulos; añadir capas, proyectos o assemblies; decidir dónde ubicar lógica o usar repositorios, IUnitOfWork, MediatR o raíces de agregado; Clean Architecture; Hexagonal Architecture; Vertical Slice; estructura de monolito modular; transacciones DbContext; capa Application; organización de Program.cs y endpoints.",
       "path": "skills/dotnet-10/architecture",
-      "version": "2.2",
+      "version": "2.3",
       "scopes": [
         "backend"
       ],
@@ -569,7 +577,7 @@
       "files": [
         {
           "path": "skills/dotnet-10/architecture/SKILL.md",
-          "sha256": "c63708ee0e4bf11c923406a7fcc5913a1c3eb4fbf03ef8256a0f768d33b86369"
+          "sha256": "ea6447542344b33d0d4f65684490e2fa3f8827d6c22efe98a061634f87d27803"
         },
         {
           "path": "skills/shared/architecture-selection.md",
@@ -595,7 +603,7 @@
       "description": "EF Core 10 + Npgsql data-access rules for .NET 10 REST APIs: DbContext registration, entity configuration, query patterns, migrations, raw SQL, and testing against real Postgres. Trigger: DbContext, EF Core, IEntityTypeConfiguration, migration, Npgsql, AsNoTracking, .Select() projection, raw SQL, ExecuteSqlRawAsync, BackgroundService data access.",
       "descriptionEs": "Reglas de acceso a datos con EF Core 10 + Npgsql para APIs REST de .NET 10: registro de DbContext, configuración de entidades, patrones de consulta, migraciones, SQL directo y pruebas con Postgres real. Se aplica a DbContext, EF Core, IEntityTypeConfiguration, migraciones, Npgsql, AsNoTracking, proyecciones .Select(), SQL directo, ExecuteSqlRawAsync y acceso a datos desde BackgroundService.",
       "path": "skills/dotnet-10/data-access-persistence",
-      "version": "2.2",
+      "version": "2.3",
       "scopes": [
         "backend"
       ],
@@ -611,11 +619,15 @@
       "files": [
         {
           "path": "skills/dotnet-10/data-access-persistence/SKILL.md",
-          "sha256": "9019854d59875fa853257c5c34c1400b955ed53ab5914f3368f665dd90954c96"
+          "sha256": "a5f1cee4ade9de878f6032d74dcf374d55cb9066a40e82d53fcef6c6f63ac6f7"
         },
         {
           "path": "skills/dotnet-10/data-access-persistence/references/ef-query-review.md",
           "sha256": "df9a4839e9f3ad8e05845d4de72d3bea75623b392f5dcff6ba01aa8e7432187d"
+        },
+        {
+          "path": "skills/dotnet-10/data-access-persistence/references/outbox.md",
+          "sha256": "1e8293e9b420fe0112aaf0941a3adcfdceec05540e5d5581152fb924aae1b947"
         }
       ]
     },
@@ -731,7 +743,7 @@
       "description": "C# 14 and .NET 10 code-level conventions covering language style, async, nullable, XML docs, naming, SOLID, Result pattern, and timestamp handling for AOT-first, minimal-dependency .NET 10 REST APIs. Trigger: any .cs or .csproj file read or modified; keywords nullable, async, await, extension block, field keyword, null-conditional assignment, DateTime.Now, TimeProvider, Result pattern, discriminated union, TypedResults, ProblemDetails, IOptions, ValidateOnStart, primary constructor; phrases indicating mapping (AutoMapper, Mapster), mediation (MediatR, IMediator), or validation libraries (FluentValidation, AbstractValidator).",
       "descriptionEs": "Convenciones de código C# 14 y .NET 10: estilo, async, nullable, documentación XML, nombres, SOLID, patrón Result y marcas de tiempo para APIs REST que priorizan AOT y dependencias mínimas. Se aplica al leer o modificar archivos .cs o .csproj; nullable, async, await, bloques de extensión, palabra clave field, asignación condicional de nulos, DateTime.Now, TimeProvider, patrón Result, uniones discriminadas, TypedResults, ProblemDetails, IOptions, ValidateOnStart, constructores primarios; mapeo (AutoMapper, Mapster), mediación (MediatR, IMediator) o bibliotecas de validación (FluentValidation, AbstractValidator).",
       "path": "skills/dotnet-10/dotnet-conventions",
-      "version": "2.2",
+      "version": "2.3",
       "scopes": [
         "backend"
       ],
@@ -747,7 +759,7 @@
       "files": [
         {
           "path": "skills/dotnet-10/dotnet-conventions/SKILL.md",
-          "sha256": "8d528bffbefbb0e719e28a7efe0832311600867edb45296fc06274c7824f2c3e"
+          "sha256": "6ed946e7c33d39d1c2b0849d6d1f315e3a4951e3b4ee3397db067fcef1659029"
         }
       ]
     },
@@ -833,7 +845,7 @@
       "description": "Rules for Serilog structured logging (bootstrap + CLEF), health checks, background services, Options validation, HTTP resilience, and telemetry decisions in a .NET 10 Minimal API project. Trigger: add logging, configure Serilog, CLEF, log enrichment, request logging, health check, liveness probe, readiness probe, BackgroundService, IHostedService, ExecuteAsync, hosted service, Options pattern, ValidateOnStart, IValidateOptions, resilience, AddStandardResilienceHandler, telemetry, observability, OpenTelemetry, Scalar, docs/openapi.json, TimeProvider.",
       "descriptionEs": "Reglas de logging estructurado con Serilog (bootstrap + CLEF), comprobaciones de salud, servicios en segundo plano, validación Options, resiliencia HTTP y decisiones de telemetría en proyectos Minimal API de .NET 10. Se aplica al añadir logging, configurar Serilog, CLEF, enriquecimiento de logs, registro de solicitudes, health checks, sondas liveness/readiness, BackgroundService, IHostedService, ExecuteAsync, servicios alojados, patrón Options, ValidateOnStart, IValidateOptions, resiliencia, AddStandardResilienceHandler, telemetría, observabilidad, OpenTelemetry, Scalar, docs/openapi.json y TimeProvider.",
       "path": "skills/dotnet-10/observability-operations",
-      "version": "2.1",
+      "version": "2.2",
       "scopes": [
         "backend"
       ],
@@ -849,7 +861,11 @@
       "files": [
         {
           "path": "skills/dotnet-10/observability-operations/SKILL.md",
-          "sha256": "a78dc59a1ed0bf8490f1ca782dba5381ff8e03f7eacdec9c73999251521ea9c6"
+          "sha256": "32518aea8b331981e809ceff48e56eab1ee5040cc5170f0fa458efbbb1f61843"
+        },
+        {
+          "path": "skills/dotnet-10/observability-operations/references/tracing-and-background-work.md",
+          "sha256": "5882ef779766b1ce78baea87ad6869340d0ab8c75f4b4e1234c46711da0680e4"
         }
       ]
     },
@@ -889,7 +905,7 @@
       "description": "Security rules for .NET 10 Minimal API backends covering Argon2id, ES256 JWT with KEK-wrapped keys, CSRF, CORS, rate limiting, and no-leakage error design. Trigger: security, authentication, authorization, password hashing, JWT, TOTP, 2FA, CORS, CSRF, rate limit, security headers, session revocation, key management, KEK, Argon2, ES256, secrets, input validation, account enumeration, ProblemDetails error, token storage, dependencies, infrastructure, CI/CD.",
       "descriptionEs": "Reglas de seguridad para backends Minimal API de .NET 10: Argon2id, JWT ES256 con claves envueltas mediante KEK, CSRF, CORS, límites de solicitudes y errores sin filtración de información. Se aplica a seguridad, autenticación, autorización, hashing de contraseñas, JWT, TOTP, 2FA, CORS, CSRF, rate limits, cabeceras de seguridad, revocación de sesiones, gestión de claves, KEK, Argon2, ES256, secretos, validación de entradas, enumeración de cuentas, errores ProblemDetails, almacenamiento de tokens, dependencias, infraestructura y CI/CD.",
       "path": "skills/dotnet-10/security",
-      "version": "2.2",
+      "version": "2.3",
       "scopes": [
         "backend"
       ],
@@ -905,7 +921,49 @@
       "files": [
         {
           "path": "skills/dotnet-10/security/SKILL.md",
-          "sha256": "39475eb611e86654172a28ac88dcdac06fa4a740bedd0334433ab94cfed772f8"
+          "sha256": "b8630dc2b08cce0a7b581dbdecc244a48486f3d721005da77cc22115457f2ff4"
+        },
+        {
+          "path": "skills/dotnet-10/security/references/authorization.md",
+          "sha256": "6e293d2f1e070c6a336622545e7d0db9ef58696143cd0100884d1986f8aa9985"
+        },
+        {
+          "path": "skills/shared/security/application-checks.md",
+          "sha256": "7e4f5a307899e9d1c6762b4ed7a65b67fb4541bb9c7a0c0b1cd86372d4f575ab"
+        },
+        {
+          "path": "skills/shared/security/baseline.md",
+          "sha256": "8036f1c586a4bbfc7edd0cd3fbc79b4c6bf0baca0c383fe357dec45531e65c58"
+        },
+        {
+          "path": "skills/shared/security/delivery-checks.md",
+          "sha256": "a491c23c0c07543731ac48c4ffdd863d69a251e2bb4b6a40af43dfa55a1569c7"
+        }
+      ]
+    },
+    {
+      "id": "dotnet-10/teams-alerts",
+      "name": "teams-alerts",
+      "description": "Send operational alerts from .NET 10 services to Microsoft Teams through Workflows webhooks and Adaptive Cards. Trigger: When adding Teams notifications, replacing a retired Office 365 connector webhook, building an Adaptive Card alert payload or handling Teams webhook throttling.",
+      "descriptionEs": "Se aplica al enviar alertas operativas desde servicios .NET 10 a Microsoft Teams con webhooks de Workflows y Adaptive Cards, respetando los límites de tamaño y de frecuencia.",
+      "path": "skills/dotnet-10/teams-alerts",
+      "version": "1.0",
+      "scopes": [
+        "backend"
+      ],
+      "topics": [
+        "observability"
+      ],
+      "technologies": [
+        "dotnet-10"
+      ],
+      "triggers": [
+        "Send operational alerts from .NET 10 services to Microsoft Teams through Workflows webhooks and Adaptive Cards. Trigger: When adding Teams notifications, replacing a retired Office 365 connector webhook, building an Adaptive Card alert payload or handling Teams webhook throttling."
+      ],
+      "files": [
+        {
+          "path": "skills/dotnet-10/teams-alerts/SKILL.md",
+          "sha256": "fab251992399b0d2cfbe02560002b45aa4f6ae66893aaedd8d30f39f5c6d976d"
         },
         {
           "path": "skills/shared/security/application-checks.md",
@@ -927,7 +985,7 @@
       "description": "Testing conventions, tier strategy, library choices, and real-database (Testcontainers) integration rules for .NET 10 APIs, CLIs and workers, scoped to existing capabilities. Trigger: writing a test, adding a test, CLI/file I/O tests, WebApplicationFactory, Testcontainers, real database integration test, database integration tier, Testcontainers PostgreSQL, xUnit, integration test, unit test, mocking, assertion library, FluentAssertions, InMemory database for tests, FakeTimeProvider, SkippableFact, test fixture, IAsyncLifetime in tests, test naming, test coverage.",
       "descriptionEs": "Convenciones de pruebas, estrategia por niveles, selección de bibliotecas y reglas de integración con bases de datos reales (Testcontainers) para APIs, CLIs y workers .NET 10, limitadas a capacidades existentes. Se aplica al escribir o añadir pruebas, pruebas de CLI/E/S de archivos, WebApplicationFactory, Testcontainers, integración con bases de datos reales, nivel de integración de datos, Testcontainers PostgreSQL, xUnit, pruebas de integración y unitarias, mocking, bibliotecas de aserciones, FluentAssertions, bases InMemory para pruebas, FakeTimeProvider, SkippableFact, fixtures, IAsyncLifetime en pruebas, nombres y cobertura de pruebas.",
       "path": "skills/dotnet-10/testing",
-      "version": "2.3",
+      "version": "2.4",
       "scopes": [
         "backend"
       ],
@@ -943,7 +1001,11 @@
       "files": [
         {
           "path": "skills/dotnet-10/testing/SKILL.md",
-          "sha256": "fd0f573e47264329281552e05e2a03634bc93e87a0f5a188ca24f0d2379c8d29"
+          "sha256": "29f86f8d739134244f9ef9b5309da0fae541505db8e83dcef380be69073672b0"
+        },
+        {
+          "path": "skills/dotnet-10/testing/references/characterization-snapshots.md",
+          "sha256": "0f55743bb873f4952bac52fd519088b5390448851ec3bc6885b51574802fc7df"
         }
       ]
     },
