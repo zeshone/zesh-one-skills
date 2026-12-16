@@ -4,6 +4,10 @@ All notable changes to this repository are documented in this file.
 
 ## Unreleased
 
+## v2.11.0 — 2026-12-16
+
+Skill catalog entries below were available from `main` as each change merged; this release versions them together with the CLI binaries. The CLI behavior is unchanged since v2.10.0; the embedded Spanish catalog description of `api-rest-minimal-apis` now cites RFC 9457.
+
 ### Added
 - Added the `teams-alerts` .NET 10 skill (Teams Workflows webhooks, Adaptive Cards, size and throttling limits, secret webhook URLs, background sending), adapted from `ccheney/robust-skills` and checked by `test:dotnet10-teams-alerts-instructions` (Node-only).
 - Added modernization coverage to existing .NET 10 skills after a 15-topic catalog audit: `security` (fallback policy with an explicit anonymous allowlist, resource-based authorization, BOLA/IDOR tests), `observability-operations` (OpenTelemetry tracing, W3C `traceparent` propagation across HTTP and background work, Serilog trace ids, graceful shutdown), `api-rest-minimal-apis` (`IExceptionHandler` error contract and an `oasdiff` breaking-change diff between two builds), `testing` (characterization and snapshot tests with Verify) and `data-access-persistence` (transactional outbox reference). Checked by `test:dotnet10-authz-outbox-instructions`, `test:dotnet10-tracing-shutdown-instructions`, `test:dotnet10-contract-errors-instructions` and `test:dotnet10-characterization-instructions` (Node-only).
