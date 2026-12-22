@@ -46,6 +46,7 @@ workspace = true
 ```
 
 Enforce with `cargo fmt --check` and `cargo clippy --workspace --all-targets --locked -- -D warnings` over the project's supported feature sets.
+That command also lints tests, so put `allow-unwrap-in-tests = true` in `clippy.toml` when `unwrap_used` is on; it covers test functions and `#[cfg(test)]` code.
 Add `--all-features` only when the features are designed to combine. Suppress narrowly with `#[expect(lint, reason = "...")]`, not `#[allow]`.
 **Why**: A member without the `[lints]` table silently skips the policy; `expect` warns when a suppression goes stale.
 

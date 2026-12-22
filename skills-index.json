@@ -1407,7 +1407,7 @@
       "files": [
         {
           "path": "skills/rust/rust-conventions/SKILL.md",
-          "sha256": "805991ccb9f3b79a152e045c78e2cd4690a1b82d804c3993683ed0465bd678d4"
+          "sha256": "9dd755fa7dbdac0ef67852f72778b0192880ce7b52e20dcf79854f3212a24b74"
         },
         {
           "path": "skills/shared/architecture-selection.md",
@@ -1472,7 +1472,7 @@
     {
       "id": "rust/rust-migration",
       "name": "rust-migration",
-      "description": "Plan and verify an incremental migration of existing code to Rust, preserving behavior across the language boundary. Trigger: When porting, rewriting or replacing C#, TypeScript, Go, C or C++ code with Rust, or exposing Rust through FFI.",
+      "description": "Plan and verify an incremental migration of existing code to Rust, preserving behavior across the language boundary. Trigger: When porting, rewriting or replacing C#, TypeScript, Python, Go, C or C++ code with Rust, or exposing Rust through FFI.",
       "descriptionEs": "Planifica y verifica la migración incremental de código existente a Rust, conservando el comportamiento y la posibilidad de revertir.",
       "path": "skills/rust/rust-migration",
       "version": "1.0",
@@ -1486,12 +1486,12 @@
         "rust"
       ],
       "triggers": [
-        "Plan and verify an incremental migration of existing code to Rust, preserving behavior across the language boundary. Trigger: When porting, rewriting or replacing C#, TypeScript, Go, C or C++ code with Rust, or exposing Rust through FFI."
+        "Plan and verify an incremental migration of existing code to Rust, preserving behavior across the language boundary. Trigger: When porting, rewriting or replacing C#, TypeScript, Python, Go, C or C++ code with Rust, or exposing Rust through FFI."
       ],
       "files": [
         {
           "path": "skills/rust/rust-migration/SKILL.md",
-          "sha256": "97d94bda4abe840a101db3920c21fb7612e487d2985e8d9b97fda6f80fea45e5"
+          "sha256": "9946a0c1d96ee463e8c275a9f49e2896de3687c13c3dc26c3f0bb07dd0a33c57"
         },
         {
           "path": "skills/rust/rust-migration/references/dotnet-interop.md",

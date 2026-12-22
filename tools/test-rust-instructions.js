@@ -123,11 +123,20 @@ test('distilled data rules cover cancellation, unknown commits, budgets and ORM 
   includes(orm, ['Diesel', 'diesel-async', 'SeaORM', 'sql_query', 'ConnectionTrait', 'savepoint', 'spawn_blocking']);
 });
 
+test('migration trigger names every source language the domain guide routes', () => {
+  const trigger = migration.match(/Trigger: .*/)[0];
+  for (const language of ['C#', 'TypeScript', 'Python', 'Go', 'C or C++']) assert.ok(trigger.includes(language), `Missing ${language}`);
+});
+
+test('lint policy lets tests unwrap under the prescribed clippy command', () => {
+  includes(conventions, ['unwrap_used', 'allow-unwrap-in-tests = true', 'clippy.toml']);
+});
+
 test('sources stay pinned and unlicensed or share-alike sources are not adapted', () => {
   includes(credits, ['po4yka/rust-skills/tree/3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0',
     'rewrite-rs/skills/tree/3401e9684565e101c8da6c196f66c01160f77c9a', 'BSD-3-Clause',
     'luckberonne/rewrite-it-in-rust/tree/1b0f9edc307a6c171a1d517955e54b08a24ff20f']);
-  excludes([conventions, migration, security, performance, data].join(''), ['actionbook/', 'melonask/', 'trailofbits/', 'oxideterm']);
+  excludes([conventions, migration, security, performance, data, semantics, interop, crypto, orm].join(''), ['actionbook/', 'melonask/', 'trailofbits/', 'oxideterm']);
 });
 
 test('domain wiring registers the rust root, catalog scope and conditional routes', () => {

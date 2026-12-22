@@ -2,7 +2,7 @@
 name: rust-migration
 description: >
   Plan and verify an incremental migration of existing code to Rust, preserving behavior across the language boundary.
-  Trigger: When porting, rewriting or replacing C#, TypeScript, Go, C or C++ code with Rust, or exposing Rust through FFI.
+  Trigger: When porting, rewriting or replacing C#, TypeScript, Python, Go, C or C++ code with Rust, or exposing Rust through FFI.
 license: Apache-2.0
 metadata:
   author: Zesh-One

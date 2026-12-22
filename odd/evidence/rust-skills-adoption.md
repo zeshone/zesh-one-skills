@@ -13,15 +13,18 @@ Four read-only probes shared one goal with different framings: source inventory 
 - `cargo-deny` falls back to its default config with a warning (upstream `cfg.rs`). All 75 cited URLs returned HTTP 200.
 
 ## Checks observed
-- Contract `node tools/test-rust-instructions.js`: RED 0/18 before the drafts; RED 16/24 after adding the distilled rules and before writing them; GREEN 24/24.
+- Contract `node tools/test-rust-instructions.js`: RED 0/18 before the drafts; RED 16/24 after adding the distilled rules and before writing them; GREEN 24/24. After the native review: RED 24/26, GREEN 26/26.
 - `TestDetectRustManifest`: failed with empty scopes before the CLI change, then passed; `go test ./cli/...` ok.
 - `npm run verify`: exit 0.
+
+## Native review
+`review-647a8ecfbb401048` (risk, readability, reliability) over the first two commits: approved and acknowledged, no blocking findings. Its non-blocking findings were fixed afterwards: Python missing from the migration trigger, `unwrap_used` failing in tests under the prescribed command, references left out of the excluded-source check, and an undercounted snippet total.
 
 ## Discarded or not adapted
 - No license file: `actionbook/rust-skills`, `melonask/sqlx-skills`. Share-alike or copyleft: `trailofbits/skills` (CC-BY-SA-4.0), `AnalyseDeCircuit/oxideterm` (GPL-3.0).
 - Claims rejected: `sqlx.toml` replacing `.sqlx` (beagle), every panic across `extern "C"` being undefined behavior (rewrite-rs), and unsupported speedup figures.
 
 ## Limits
-- No Rust toolchain is installed on the authoring machine. The two TOML snippets and inline Rust fragments were not compiled.
+- No Rust toolchain is installed on the authoring machine. The three TOML snippets and inline Rust fragments were not compiled.
 - Taken from the pinned sources or general knowledge without a separate primary check: the Criterion exit code and Diesel `AsChangeset` handling of `None`.
 - No model observations were run, so no behavioral gain is claimed.
