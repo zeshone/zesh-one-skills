@@ -1,6 +1,6 @@
 # Zesh-One-Skills
 
-> Suite de skills para agentes de IA en backend (.NET 10 como valor predeterminado para APIs REST, CLI y Windows Forms; .NET 8 REST), frontend (Next.js 15 + React 19, Astro 7), Cloudflare (Workers, D1, R2) y aplicaciones móviles (Ionic + Capacitor), hecha para flujos de trabajo con OpenCode + Engram + Agent Teams Lite.
+> Suite de skills para agentes de IA en backend (.NET 10 como valor predeterminado para APIs REST, CLI y Windows Forms; .NET 8 REST), frontend (Next.js 15 + React 19, Astro 7), Cloudflare (Workers, D1, R2), Rust (convenciones, migración, seguridad, rendimiento y datos) y aplicaciones móviles (Ionic + Capacitor), hecha para flujos de trabajo con OpenCode + Engram + Agent Teams Lite.
 
 ## Qué es este repositorio
 
@@ -32,6 +32,7 @@ zesh-one-skills/
 ├── AGENTS.apps.md
 ├── AGENTS.cloudflare.md
 ├── AGENTS.dotnet-10.md
+├── AGENTS.rust.md
 ├── skills/
 │   ├── backend/
 │   │   ├── dataaccess/
@@ -80,6 +81,12 @@ zesh-one-skills/
 │   │   ├── teams-alerts/
 │   │   ├── testing/
 │   │   └── winforms-net10/
+│   ├── rust/
+│   │   ├── rust-conventions/
+│   │   ├── rust-data-access/
+│   │   ├── rust-migration/
+│   │   ├── rust-performance/
+│   │   └── rust-security/
 │   └── shared/
 │       ├── accessibility/
 │       ├── cli-design/
@@ -127,6 +134,8 @@ npm run verify
 Para trabajo en la interfaz de una CLI, carga [cli-design](skills/shared/cli-design/SKILL.md) junto con el dominio que corresponda. `npm run test:cli-instructions` ejecuta sus comprobaciones de instrucciones y rutas, incluidas también en `test` y `verify`; aprobarlas no demuestra obediencia del modelo ni comportamiento ejecutable de la CLI.
 
 Para proyectos Astro 7, carga [astro-7](skills/frontend/astro-7/SKILL.md) desde la guía de frontend; para Workers, D1, R2 y seguridad de Cloudflare, usa [AGENTS.cloudflare.md](AGENTS.cloudflare.md). `npm run test:astro-instructions`, `npm run test:cloudflare-data-instructions` y `npm run test:cloudflare-platform-instructions` comprueban sus instrucciones y rutas, solo con Node; no ejecutan Astro, Wrangler ni una cuenta de Cloudflare.
+
+Para Rust, [AGENTS.rust.md](AGENTS.rust.md) enruta convenciones ([rust-conventions](skills/rust/rust-conventions/SKILL.md)), migración desde otros lenguajes ([rust-migration](skills/rust/rust-migration/SKILL.md)), seguridad ([rust-security](skills/rust/rust-security/SKILL.md)), rendimiento ([rust-performance](skills/rust/rust-performance/SKILL.md)) y acceso a datos ([rust-data-access](skills/rust/rust-data-access/SKILL.md)). `npm run test:rust-instructions` comprueba sus instrucciones, enlaces y rutas, solo con Node; no compila código Rust, no ejecuta Cargo ni se conecta a una base de datos.
 
 Para .NET 10, [AGENTS.dotnet-10.md](AGENTS.dotnet-10.md) enruta la migración de `net8.0` a `net10.0` ([dotnet-migrate-8-to-10](skills/dotnet-10/dotnet-migrate-8-to-10/SKILL.md)), la revisión de entregas ([dotnet-code-review](skills/dotnet-10/dotnet-code-review/SKILL.md) y [dotnet-test-review](skills/dotnet-10/dotnet-test-review/SKILL.md)), las CLI ([dotnet-cli](skills/dotnet-10/dotnet-cli/SKILL.md)) y Windows Forms ([winforms-net10](skills/dotnet-10/winforms-net10/SKILL.md)). `npm run test:dotnet10-platform-instructions`, `npm run test:dotnet10-review-instructions` y `npm run test:dotnet10-enrichment-instructions` comprueban sus instrucciones y rutas, solo con Node; no ejecutan un SDK de .NET, una migración, el diseñador de Windows Forms ni una revisión real.
 

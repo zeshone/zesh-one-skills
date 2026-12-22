@@ -27,6 +27,7 @@ let SKILLS_ROOTS = [
   path.resolve(__dirname, '..', 'skills', 'shared'),
   path.resolve(__dirname, '..', 'skills', 'dotnet-10'),
   path.resolve(__dirname, '..', 'skills', 'cloudflare'),
+  path.resolve(__dirname, '..', 'skills', 'rust'),
 ];
 if (process.env.LINT_SKILLS_ROOTS) {
   SKILLS_ROOTS = process.env.LINT_SKILLS_ROOTS.split(path.delimiter);
