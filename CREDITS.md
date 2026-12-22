@@ -26,6 +26,7 @@ Los siguientes skills son de autoría propia del proyecto `zesh-one`:
 | Astro 7 | `skills/frontend/astro-7/` |
 | Cloudflare (Workers, D1, R2, seguridad) | `skills/cloudflare/` |
 | .NET 10 / C# 14 (APIs, CLI, Windows Forms, migración y revisión) | `skills/dotnet-10/` |
+| Rust (convenciones, migración, seguridad, rendimiento y datos) | `skills/rust/` |
 
 Los skills de `skills/frontend/` tienen inspiración conceptual en los originales de `gentleman-programming` pero son obras derivadas con modificaciones sustanciales — arquitectura, convenciones, ejemplos y reglas propias de Zesh-One.
 
@@ -86,6 +87,21 @@ La skill `teams-alerts` y las ampliaciones de `security`, `observability-operati
 | [testland/qa](https://github.com/testland/qa/tree/900f609d285a5c62e43a1dd19a9e64b24a463732/plugins/qa-contract-testing/skills/openapi-contract-diff) — testland | `900f609d285a5c62e43a1dd19a9e64b24a463732` | Obra derivada adaptada de `openapi-contract-diff` para la detección de cambios incompatibles entre dos compilaciones | MIT |
 | [envoydev/alfred-code](https://github.com/envoydev/alfred-code/tree/9a8faf69f2f42d81e49e104373b583d2f658e8b9/stack/skills/dotnet-hosted-services) — envoydev and Alfred Code contributors | `9a8faf69f2f42d81e49e104373b583d2f658e8b9` | Obra derivada adaptada de `dotnet-hosted-services` para el apagado ordenado de `BackgroundService` y canales | MIT |
 | [ccheney/robust-skills](https://github.com/ccheney/robust-skills/tree/00695badae7ce0ab5b15de53279891e941f02a8a/skills/teams-adaptive-cards) — robust-skills contributors | `00695badae7ce0ab5b15de53279891e941f02a8a` | Obra derivada adaptada de `teams-adaptive-cards` para `teams-alerts`; no se incorporó su script de validación | MIT |
+
+## Fuentes de las skills de Rust
+
+Las skills de `skills/rust/` son versiones propias destiladas de varias fuentes: el texto se reescribió con el formato operativo del repositorio y las afirmaciones dependientes de versión se contrastaron con documentación primaria de Rust, Cargo, SQLx, Diesel, SeaORM, Tokio y .NET. No se copiaron scripts ni archivos de referencia. La selección, los descartes y los límites están en la [evidencia](odd/evidence/rust-skills-adoption.md).
+
+| Fuente | Revisión inspeccionada | Uso | Licencia declarada |
+|--------|------------------------|-----|--------------------|
+| [po4yka/rust-skills](https://github.com/po4yka/rust-skills/tree/3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0) — Nikita Pochaev | `3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0` | Ideas destiladas de `rust-database`, `rust-security`, `rust-unsafe`, `rust-performance`, `rust-port` y `rust-discipline` | BSD-3-Clause, copyright 2026 Nikita Pochaev (LICENSE inspeccionado) |
+| [rewrite-rs/skills](https://github.com/rewrite-rs/skills/tree/3401e9684565e101c8da6c196f66c01160f77c9a) — rewrite.rs | `3401e9684565e101c8da6c196f66c01160f77c9a` | Ideas destiladas de `port-to-rust` (contrato de paridad y estado final) y `rust-performance` | BSD-3-Clause, copyright 2026-Present rewrite.rs (LICENSE inspeccionado) |
+| [luckberonne/rewrite-it-in-rust](https://github.com/luckberonne/rewrite-it-in-rust/tree/1b0f9edc307a6c171a1d517955e54b08a24ff20f) — luckberonne | `1b0f9edc307a6c171a1d517955e54b08a24ff20f` | Conceptual: pruebas de paridad y puente con C# | MIT, copyright 2026 luckberonne (LICENSE inspeccionado) |
+| [JSBtechnologies/rustkb](https://github.com/JSBtechnologies/rustkb/tree/f9e8a464b53084a3d75e670e75c7f854e8ce1ba7/skills/rust-security) — Jeffrie Budde | `f9e8a464b53084a3d75e670e75c7f854e8ce1ba7` | Conceptual: límites de entrada, criptografía y secretos | MIT, copyright 2026 Jeffrie Budde (LICENSE inspeccionado) |
+| [DenysMoskalenko/rust-powers](https://github.com/DenysMoskalenko/rust-powers/tree/6c61cae742285b30e55d2d0b8fd6524d23b5f333/skills/sea-orm-postgres) — Denys Moskalenko | `6c61cae742285b30e55d2d0b8fd6524d23b5f333` | Conceptual: transacciones componibles y paginación con SeaORM | Apache-2.0 (LICENSE inspeccionado) |
+| [microsoft/rust-guidelines](https://github.com/microsoft/rust-guidelines/tree/28f83063c12243ff21247bf19f7d746328b5c293) — Microsoft | `28f83063c12243ff21247bf19f7d746328b5c293` | Conceptual: panics, solidez, errores y separación de FFI | MIT, copyright Microsoft Corporation |
+| [leonardomso/rust-skills](https://github.com/leonardomso/rust-skills/tree/0e94a9e517cb2539bfd30694f5d785f610c27374) | `0e94a9e517cb2539bfd30694f5d785f610c27374` | Conceptual, a partir del informe de las sondas: invariantes con `expect` y tipos validados | MIT |
+| [apollographql/skills](https://github.com/apollographql/skills/tree/7bb6475737811c4e20d6cee177d582b091ad44e0/skills/rust-best-practices) — Apollo GraphQL | `7bb6475737811c4e20d6cee177d582b091ad44e0` | Conceptual: `#[expect]` con motivo y organización de temas | MIT |
 
 ## Inspiraciones de las skills de apps
 

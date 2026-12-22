@@ -4,6 +4,10 @@ All notable changes to this repository are documented in this file.
 
 ## Unreleased
 
+### Added
+- Added the `rust` skill domain with `AGENTS.rust.md` and five first-party skills: `rust-conventions`, `rust-migration` (parity contract, seams, FFI, cutover, plus source-language and .NET interop references), `rust-security` (input, `unsafe`, dependency vetting, plus a cryptography and secrets reference), `rust-performance` and `rust-data-access` (SQLx rules plus a Diesel and SeaORM reference). Distilled from pinned sources recorded in CREDITS and checked by `test:rust-instructions` (Node-only); lint, catalog and maintainer guide now cover seven skill roots.
+- The CLI now detects `Cargo.toml` and reports the `rust` technology with the `backend` scope. This needs a new CLI release; the skills themselves are available to current binaries from the catalog.
+
 ## v2.11.0 — 2026-12-16
 
 Skill catalog entries below were available from `main` as each change merged; this release versions them together with the CLI binaries. The CLI behavior is unchanged since v2.10.0; the embedded Spanish catalog description of `api-rest-minimal-apis` now cites RFC 9457.
