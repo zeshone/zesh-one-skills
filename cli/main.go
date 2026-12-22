@@ -485,6 +485,10 @@ func Detect(root string) (Detection, error) {
 				scopes["backend"] = true
 				tech["dotnet"] = true
 			}
+			if lower == "cargo.toml" {
+				scopes["backend"] = true
+				tech["rust"] = true
+			}
 			if lower == "package.json" {
 				info, e := dir.Stat(name)
 				if e != nil || info.Size() > 1024*1024 {
